@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+
+<html lang="tr">
+<head><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>İçtüzük — Global Strategy Forum</title>
+<meta content="İçtüzük — GSF" property="og:title"/>
+<meta content="GSF forum prosedürleri, içtüzük kuralları ve diplomatik protokol." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="logo.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="İçtüzük — GSF" name="twitter:title"/>
+<meta content="GSF forum prosedürleri, içtüzük kuralları ve diplomatik protokol." name="twitter:description"/>
+<meta content="GSF forum prosedürleri, içtüzük kuralları ve diplomatik protokol rehberi." name="description"/>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&amp;family=Exo+2:wght@300;400;600;700;800&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --navy:#0d1b3e; --navy-mid:#162347; --navy-light:#1e2f5c;
+      --orange:#e07b20; --cream:#f0e6cc; --cream-dim:#c8b98a;
+      --cyan:#00d4ff; --glass:rgba(255,255,255,0.04);
+      --glass-border:rgba(255,255,255,0.08);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--navy);color:var(--cream);font-family:'Exo 2',sans-serif;min-height:100vh;}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 4rem;height:70px;background:rgba(13,27,62,0.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--glass-border);}
+    .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+    .nav-logo-text{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;color:var(--cream);letter-spacing:2px;text-transform:uppercase;line-height:1.2;}
+    .nav-logo-text span{display:block;font-size:10px;color:var(--cyan);letter-spacing:3px;}
+    .back-btn{display:flex;align-items:center;gap:8px;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--cream-dim);text-decoration:none;transition:color 0.3s;}
+    .back-btn:hover{color:var(--orange);}
+    
+    .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:60px 60px;animation:gridPan 20s linear infinite;}
+    @keyframes gridPan{0%{background-position:0 0}100%{background-position:60px 60px}}
+    .hero-glow{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(224,123,32,0.08) 0%,transparent 70%);pointer-events:none;}
+    .hero-content{position:relative;z-index:1;max-width:1200px;width:100%;margin:0 auto;}
+    .hero-tag{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:4px;color:var(--cyan);border:1px solid rgba(0,212,255,0.3);padding:6px 16px;margin-bottom:1.5rem;}
+    .hero-title{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(3rem,7vw,6rem);line-height:0.95;letter-spacing:2px;text-transform:uppercase;color:var(--cream);}
+    .hero-title span{color:var(--orange);}
+    .content{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:5rem 4rem;}
+    .divider{width:60px;height:2px;background:var(--orange);margin:2rem 0 3rem;}
+
+    /* KISIM BAŞLIĞI */
+    .kisim {
+      margin-bottom: 3rem;
+    }
+    .kisim-baslik {
+      font-family:'Rajdhani',sans-serif; font-weight:700;
+      font-size:1.4rem; letter-spacing:2px; text-transform:uppercase;
+      color:var(--orange); margin-bottom:1.5rem;
+      padding-bottom:0.75rem;
+      border-bottom:1px solid rgba(224,123,32,0.3);
+    }
+    .kisim-ust {
+      font-family:'Share Tech Mono',monospace; font-size:10px;
+      letter-spacing:3px; color:var(--cyan); margin-bottom:0.5rem;
+    }
+
+    /* MADDE KARTI */
+    .madde {
+      background:var(--glass); border:1px solid var(--glass-border);
+      padding:1.5rem 1.75rem; margin-bottom:1rem;
+      position:relative; overflow:hidden;
+    }
+    .madde::before {
+      content:''; position:absolute; top:0; left:0;
+      width:3px; height:100%; background:var(--orange);
+    }
+    .madde-no {
+      font-family:'Share Tech Mono',monospace; font-size:10px;
+      letter-spacing:3px; color:var(--cyan); margin-bottom:0.5rem;
+    }
+    .madde-metin {
+      font-size:0.9rem; font-weight:300; color:var(--cream-dim);
+      line-height:1.85;
+    }
+    .madde-metin strong { color:var(--cream); font-weight:600; }
+    .madde ul {
+      margin-top:0.75rem; padding-left:1.25rem;
+      display:flex; flex-direction:column; gap:0.4rem;
+    }
+    .madde ul li {
+      font-size:0.9rem; font-weight:300; color:var(--cream-dim); line-height:1.7;
+    }
+
+    .bottom-back{display:inline-flex;align-items:center;gap:10px;margin-top:4rem;padding:12px 32px;border:1px solid rgba(240,230,204,0.3);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--cream);text-decoration:none;transition:border-color 0.3s,color 0.3s,transform 0.2s;}
+    .bottom-back:hover{border-color:var(--orange);color:var(--orange);transform:translateX(-4px);}
+    @media(max-width:900px){nav{padding:0 1.5rem;}.content{padding:3rem 1.5rem;}}
+  
+    /* ─── NAV LINKS ─── */
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-family: 'Rajdhani', sans-serif;
+      font-weight: 600; font-size: 13px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--cream-dim);
+      transition: color 0.3s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: var(--orange); transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--cream); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-item { position: relative; list-style: none; }
+    .nav-item .dropdown {
+      display: none; position: absolute; top: calc(100% + 16px); left: 0;
+      background: rgba(13,27,62,0.97); backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border); border-top: 2px solid var(--orange);
+      min-width: 200px; z-index: 999;
+    }
+    .nav-item.open .dropdown { display: block; }
+    .dropdown a {
+      display: block; padding: 12px 20px; font-family: 'Rajdhani', sans-serif;
+      font-weight: 600; font-size: 12px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--cream-dim); text-decoration: none;
+      border-bottom: 1px solid var(--glass-border); transition: color 0.2s, background 0.2s;
+    }
+    .dropdown a:last-child { border-bottom: none; }
+    .dropdown a:hover { color: var(--orange); background: rgba(224,123,32,0.06); }
+    .nav-arrow { font-size: 9px; margin-left: 5px; transition: transform 0.3s; display: inline-block; }
+    .nav-item.open .nav-arrow { transform: rotate(180deg); }
+    /* ─── HAMBURGER ─── */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; z-index: 1001; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--cream); transition: all 0.3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    @media only screen and (max-width: 900px) {
+      nav { padding: 0 1.5rem; }
+      .hamburger { display: flex; }
+      .nav-links {
+        display: none; position: fixed; top: 70px; left: 0; right: 0;
+        background: rgba(13,27,62,0.98); backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--glass-border);
+        flex-direction: column; gap: 0; padding: 1rem 0; z-index: 999;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; }
+      .nav-links a { display: block; padding: 1rem 2rem; border-bottom: 1px solid var(--glass-border); font-size: 14px; }
+      .nav-item .dropdown { position: static; border: none; border-top: none; background: rgba(0,0,0,0.2); backdrop-filter: none; }
+      .dropdown a { padding: 0.75rem 3rem; }
+    }
+      .hero {
+      background-image: url('img-ictuzuk.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-attachment: scroll;
+    }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid var(--glass-border);
+    padding: 4rem 0 2rem;
+  }
+  .footer-inner, .footer-bottom {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .footer-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+  .footer-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--cream);
+  }
+  .footer-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--cream-dim);
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .footer-col-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+  .footer-col a {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--cream-dim);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--cyan); }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 2rem auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: flex-start;
+    align-items: center;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--cream-dim);
+    opacity: 0.6;
+  }
+  @media (max-width: 900px) {
+    footer { padding: 3rem 0 2rem; }
+    .footer-inner, .footer-bottom { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-links { grid-template-columns: 1fr; gap: 1.5rem; }
+    .footer-bottom { flex-direction: column; gap: 0.25rem; text-align: left; }
+  }
+  @media (max-width: 600px) {
+    .footer-links { grid-template-columns: 1fr; gap: 1.5rem; }
+    .footer-col-title { margin-top: 0.5rem; }
+  }
+
+  /* ─── BACK TO TOP ─── */
+  .back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 44px;
+    height: 44px;
+    background: var(--orange);
+    color: var(--navy);
+    border: none;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+  }
+  .back-to-top:hover { transform: translateY(-3px); }
+  </style>
+<link href="style.css" rel="stylesheet"/>
+<link href="favicon.png" rel="icon" type="image/png"/>
+<meta content="#0d1b3e" name="theme-color"/><meta content="dark" name="color-scheme"/><meta content="telephone=no" name="format-detection"/><meta content="tr_TR" property="og:locale"/><link href="upgrade.css" rel="stylesheet"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="Global Strategy Forum" property="og:site_name"/><meta content="@globalstrategyforum" name="twitter:site"/><meta content="GSF" name="apple-mobile-web-app-title"/></head>
+<body class="sub-page"><a class="skip-link" href="#main-content">Ana içeriğe geç</a><div aria-hidden="true" class="site-progress"><div class="site-progress__bar"></div></div>
+<nav>
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--orange);" alt="GSF Logo"/>
+      <div class="nav-logo-text">
+        Global Strategy
+        <span>Forum</span>
+      </div>
+    </a>
+    <div class="hamburger" id="hamburger" onclick="toggleHamburger()">
+      <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li class="nav-item" id="hakkindaMenu">
+        <a href="index.html#hakkimizda" onclick="toggleDropdown(event)">Hakkımızda <span class="nav-arrow">▼</span></a>
+        <div class="dropdown">
+          <a href="gsf-nedir.html">GSF Nedir?</a>
+          <a href="divan-kurulu.html">Divan Kurulu</a>
+          <a href="ictuzuk.html">İçtüzük</a>
+          <a href="sponsorlar.html">Sponsorlar</a>
+        </div>
+      </li>
+      <li><a href="komite-listesi.html">Komisyonlar</a></li>
+      <li class="nav-item" id="basvuruMenu">
+        <a href="#" onclick="toggleBasvuruDropdown(event)">Başvuru & İletişim <span class="nav-arrow">▼</span></a>
+        <div class="dropdown">
+          <a href="index.html#iletisim">İletişim</a>
+          <a href="basvuru.html">Başvuru Merkezi</a>
+          <a href="katilimci-rehberi.html">Katılımcı Rehberi</a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+<section class="hero" id="main-content">
+<div class="hero-grid"></div>
+<div class="hero-glow"></div>
+<div class="hero-content">
+<h1 class="hero-title">Prosedür &amp;<br/><span>İçtüzük</span></h1>
+</div>
+</section>
+<div class="content">
+<div class="divider"></div>
+<!-- BİRİNCİ KISIM -->
+<div class="kisim">
+<div class="kisim-ust">// BİRİNCİ KISIM</div>
+<div class="kisim-baslik">Genel Hükümler</div>
+<div class="madde">
+<div class="madde-no">// MADDE 1 — AMAÇ</div>
+<div class="madde-metin">Bu içtüzük, Global Strateji Forumu kapsamında etkinliğin işleyişini, konseylerin çalışma prensiplerini ve delegelerin sorumluluklarını düzenlemeyi amaçlar.</div>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 2 — İÇTÜZÜĞÜN DEĞİŞMEZLİĞİ</div>
+<div class="madde-metin">Forum içtüzüğündeki herhangi bir hüküm değiştirilemez ve değiştirilmesi teklif dahi edilemez. Divan Kurulu'nun ek yönerge çıkartma hakkı saklıdır.</div>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 3 — İÇTÜZÜĞÜN YORUMLANMASI</div>
+<div class="madde-metin">İçtüzük hükümlerinin uygulayıcısı Divan Kurulu'dur. Divan Kurulu'nun kararlarına dilekçe yolu ile itiraz edilebilir. İtirazlar sonucu son takdir merci Divan Kurulu'dur.<br/><br/><strong>Madde 3/A:</strong> Ülke temsilcileri/delegeler, Divan Kurulu tarafından kendilerine verilmiş olan disiplin cezalarına dilekçe yoluyla itiraz edebilir.</div>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 4 — TANIMLAR</div>
+<div class="madde-metin">Global Strateji Forumu İçtüzüğünde geçen terimler:</div>
+<ul>
+<li><strong>Dönem:</strong> Forumun kapsamakta olduğu çalışma süresi</li>
+<li><strong>Birleşim:</strong> Forumun bir gün içinde yaptığı oturumların tamamı</li>
+<li><strong>Oturum:</strong> Bir birleşimin ara ile bölünen kısımlarından her biri</li>
+<li><strong>Forum:</strong> Global Strateji Forumu</li>
+<li><strong>Divan Kurulu:</strong> GSF divan üyelerinin oluşturduğu kurul</li>
+<li><strong>Konsey:</strong> Gündem maddelerinin görüşülmesi için oluşturulan çalışma grupları</li>
+<li><strong>Delege:</strong> Forumda bir ülkeyi temsil eden katılımcı üye</li>
+<li><strong>Ülke Temsil Heyeti Başkanı:</strong> Forumda bir ülkeyi temsil eden en yetkili katılımcı üye</li>
+<li><strong>Başkanlık Konseyi:</strong> Ülke temsil heyeti başkanlarının yer aldığı konsey</li>
+</ul>
+</div>
+</div>
+<!-- İKİNCİ KISIM -->
+<div class="kisim">
+<div class="kisim-ust">// İKİNCİ KISIM</div>
+<div class="kisim-baslik">Kıyafet</div>
+<div class="madde">
+<div class="madde-no">// MADDE 5 — KIYAFET</div>
+<div class="madde-metin">Global Strateji Forumu üyelerinden erkekler, usulüne uygun şekilde ceket ile pantolon giyer ve kravat takar; kadınlar ise ceket ve etek, ceket ve pantolon veya düz renkte bir elbise giyerler. Divan Kurulu kıyafet kuralına uymayanlara yaptırım uygulama hakkına sahiptir. GSF kimlik kartı bulunmayan üyeler uyarılır.</div>
+</div>
+</div>
+<!-- ÜÇÜNCÜ KISIM -->
+<div class="kisim">
+<div class="kisim-ust">// ÜÇÜNCÜ KISIM</div>
+<div class="kisim-baslik">Divan Kurulu</div>
+<div class="madde">
+<div class="madde-no">// MADDE 6 — DİVAN KURULU'NUN KURULMASI</div>
+<div class="madde-metin">Genel Divan Kurulu bir başkan, asli üyeler ve yedek üyelerden oluşur.</div>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 7 — GÖREV VE YETKİLER</div>
+<div class="madde-metin">Divan Kurulu, içtüzük gereğince verilen görevleri yerine getirmekle yükümlüdür. Genel Kurul toplantılarını yönetmek ve disiplin cezalarını vermekle yetkilidir. Divan Kurulu tarafsızdır ve gerekli hallerde ek yönerge çıkartabilir.</div>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 8 — BAŞKANIN GÖREVLERİ</div>
+<div class="madde-metin">Divan Kurulu Başkanı; genel kurul görüşmelerini yürütmek, Divan Kurulu'na başkanlık etmek, gündem düzenlemek ve Divan Kurulu kararlarını yerine getirmekle görevlidir.</div>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 9 — BAŞKANVEKILLERININ GÖREVLERİ</div>
+<div class="madde-metin">Başkanvekilleri, Başkanın yetkilendirdiği takdirde Genel Kurul görüşmelerini yönetir. Başkanvekillerinin yöneteceği oturumlara Divan Kurulu Başkanı karar verir.</div>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 10-13 — KOMİSYON DİVAN KURULU</div>
+<div class="madde-metin">Komisyon Divan Kurulu bir başkan, asli ve yedek üyelerden oluşur. Komisyon oturumlarını yönetmek ve disiplin cezalarını vermekle yetkilidir. Komisyon Divan Kurulu tarafsızdır ve değiştirilemez.</div>
+</div>
+</div>
+<!-- DÖRDÜNCÜ KISIM -->
+<div class="kisim">
+<div class="kisim-ust">// DÖRDÜNCÜ KISIM</div>
+<div class="kisim-baslik">Katılımcı Ülkeler</div>
+<div class="madde">
+<div class="madde-no">// MADDE 14 — KATILIMCI ÜLKELER</div>
+<div class="madde-metin">Forumda yer alacak ülkeler Divan Kurulu tarafından belirlenir. Ülkelerin temsil sayıları eşittir. Katılımcı ülkeler:</div>
+<ul>
+<li>Almanya</li>
+<li>Amerika Birleşik Devletleri</li>
+<li>Birleşik Krallık</li>
+<li>Çin Halk Cumhuriyeti</li>
+<li>Fransa</li>
+<li>Hindistan</li>
+<li>İran</li>
+<li>İsrail</li>
+<li>İtalya</li>
+<li>Pakistan</li>
+<li>Rusya Federasyonu</li>
+<li>Suudi Arabistan</li>
+<li>Türkiye</li>
+<li>Ukrayna</li>
+<li>Yunanistan</li>
+</ul>
+</div>
+</div>
+<!-- BEŞİNCİ KISIM -->
+<div class="kisim">
+<div class="kisim-ust">// BEŞİNCİ KISIM</div>
+<div class="kisim-baslik">Komisyonlar</div>
+<div class="madde">
+<div class="madde-no">// MADDE 15 — KOMİSYONLARIN OLUŞUMU</div>
+<div class="madde-metin">Global Strateji Forumu bünyesindeki komisyonlar:</div>
+<ul>
+<li>Adalet Komisyonu</li>
+<li>Savunma ve Güvenlik Komisyonu</li>
+<li>Ekonomi Komisyonu</li>
+<li>Dışişleri Komisyonu</li>
+<li>Başkanlık Komisyonu</li>
+</ul>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 16 — TOPLANTIYA ÇAĞRILMA VE GÜNDEM</div>
+<div class="madde-metin">Komisyon gündemi Divan Kurulu tarafından belirlenir veya onaylanır. Komisyon oturumları Komisyon Divan Kurulu Üyeleri tarafından yönetilir.</div>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 17 — KOMİSYON OTURUMLARI</div>
+<div class="madde-metin">Komisyonlar, Divan Kurulu'nun belirlediği genel çerçevede tartışmalarını yürütür. Komisyon, üye tamsayısının üçte biri ile toplanır.</div>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 18-19 — SÖZ ALMA VE RAPORLAR</div>
+<div class="madde-metin">Komisyonlarda söz hakkı, oturumu yöneten Komisyon Divan Kurulu Başkanı'nın inisiyatifindedir. Komisyon Divan Kurulu, gündem maddeleri ve varılan ortak görüşler üzerine raporlar düzenler; son oturumda bu raporlar Genel Kurul'a sunulur.</div>
+</div>
+</div>
+<!-- ALTINCI KISIM -->
+<div class="kisim">
+<div class="kisim-ust">// ALTINCI KISIM</div>
+<div class="kisim-baslik">Genel Kurul</div>
+<div class="madde">
+<div class="madde-no">// MADDE 20 — GENEL KURULUN YAPISI</div>
+<div class="madde-metin">Genel Kurul; Divan Kurulu'nun gündem sunuşları, sözlü sorular, diplomatik tartışmalar ve konseylerden gelen raporların değerlendirilmesinden oluşur.</div>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 21 — ÖZEL GÜNDEM</div>
+<div class="madde-metin">Divan Kurulu, özel gündemler belirleyebilir. Özel gündem maddelerinin görüşülmesinin ardından genel gündem maddelerine geçilir.</div>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 22 — OTURUMLARIN AÇILMASI VE KAPANMASI</div>
+<div class="madde-metin">Divan Kurulu Başkanı, oturumların açılması ve kapatılmasından sorumludur. Oturumlar boyunca Divan Kurulu üyeleri kürsüde bulunmak durumundadır.</div>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 23-24 — SÖZ ALMA VE KONUŞMA USULÜ</div>
+<div class="madde-metin">Oturum sırasında Başkan'dan söz alan kişi konuşabilir. Başkan'ın söz verdiği konuşmacının dışında söz söylemek ve provokatif eylemlerde bulunmak yasaktır. Delegeler söz isteminde bulunur ve Divan Kurulu tarafından belirlenen sıraya göre konuşmalarını yaparlar.</div>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 25 — KÜRSÜDEN SORU ALMA</div>
+<div class="madde-metin">Kürsüden konuşma yapanlara soru sorma hakkı iki delegeyle sınırlıdır. Soru sorma süresi otuz saniye, cevap süresi bir dakikayla sınırlıdır. Divan Kurulu gerektiğinde ek süre verebilir.</div>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 26-27 — GENEL DÜZEN VE ÜSLUP</div>
+<div class="madde-metin">Söz kesmek, şahsiyatla uğraşmak ve düzeni bozucu hareketlerde bulunmak yasaktır. Kavga çıkması durumunda Divan Başkanı toplantıya ara verir; düzeni bozan üyelere yaptırım uygulanır.</div>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 28 — CEVAP HAKKI</div>
+<div class="madde-metin">Şahsına veya temsil ettiği ülkeye sataşılan üye cevap verebilir. Cevaplar için Başkan, aynı oturum içinde olmak üzere söz verme zamanını takdir eder.</div>
+</div>
+</div>
+<!-- YEDİNCİ KISIM -->
+<div class="kisim">
+<div class="kisim-ust">// YEDİNCİ KISIM</div>
+<div class="kisim-baslik">Disiplin Cezaları</div>
+<div class="madde">
+<div class="madde-no">// MADDE 29 — DİSİPLİN CEZALARI</div>
+<div class="madde-metin">Disiplin cezaları işleyişi ve düzeni korumak için lüzumlu görüldüğü hallerde verilir. Üyelere verilebilecek disiplin cezaları:</div>
+<ul>
+<li>Uyarma</li>
+<li>Kınama</li>
+<li>Forum üyeliğinin düşürülmesi (İhraç)</li>
+</ul>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 30 — UYARMA</div>
+<div class="madde-metin">Uyarma cezası uygulanacak durumlar:</div>
+<ul>
+<li>Birden fazla kez söz kesmek</li>
+<li>Şahsiyatla uğraşmak, kişilik haklarına saldıran sözler sarf etmek</li>
+<li>Forumun çalışma düzenini ve sükûneti bozmak</li>
+<li>Kılık ve kıyafet kuralının dışına çıkmak</li>
+<li>Uygun bulunmayan rozet, broş vb. sembollerin taşınması</li>
+<li>Kimlik kartının takılmamış olması</li>
+</ul>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 31 — KINAMA</div>
+<div class="madde-metin">Kınama cezası uygulanacak durumlar:</div>
+<ul>
+<li>Konseyde üç uyarı; genel kurulda iki uyarı almış olmak</li>
+<li>Fiziki saldırıda bulunmak</li>
+<li>Gürültü ve kavgaya yol açmak veya işleyişi aksatmak için toplu harekete girişmek</li>
+</ul>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 32 — KINAMA CEZASININ SONUÇLARI</div>
+<div class="madde-metin">Kınama cezası alan delege, cezayı aldığı oturum ve onu takip eden oturum süresi boyunca söz ve oy hakkını kaybeder.</div>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 33 — YAPTIRIM ORTADAN KALDIRILMASI</div>
+<div class="madde-metin">Uyarı veya kınama yaptırımlarının kaldırılıp kaldırılmayacağı Divan Kurulu takdirindedir. Komisyon oturumlarının en az yarısına katılım sağlamayan delege, Genel Kurul oturumuna bir uyarı cezasıyla başlar.</div>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 34 — ÜYELİĞİN DÜŞÜRÜLMESİ</div>
+<div class="madde-metin">Bir dönem içerisinde iki defa kınama cezası alan veya Forumun itibarını zedeleyecek ağır davranışlarda bulunan kişinin üyeliği Divan Kurulu'nun oy çokluğu kararıyla düşürülür.</div>
+</div>
+</div>
+<!-- SEKİZİNCİ KISIM -->
+<div class="kisim">
+<div class="kisim-ust">// SEKİZİNCİ KISIM</div>
+<div class="kisim-baslik">Dilekçeler</div>
+<div class="madde">
+<div class="madde-no">// MADDE 36 — DİLEKÇE YAZMA USULÜ</div>
+<div class="madde-metin">Dilekçelerde bulunması zorunlu unsurlar:</div>
+<ul>
+<li>Dilekçenin kime sunulduğu</li>
+<li>Delegenin adı soyadı, temsil ettiği ülke ve imzası</li>
+<li>Dilekçenin yazıldığı günün tarihi</li>
+</ul>
+<div class="madde-metin" style="margin-top:0.75rem;">Dilekçeler resmi bir dille ve imla kuralları çerçevesinde yazılmalıdır. Şekil şartlarına uymayan dilekçeler Divan Kurulu tarafından reddedilir.</div>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 37 — DİLEKÇE YAZILABİLECEK HALLER</div>
+<div class="madde-metin">Delegeler kendilerine verilmiş disiplin cezalarına dilekçe yoluyla itiraz edebilir. Tüzüğe aykırı davrandığı iddia edilen üye hakkındaki şikayetler dilekçe yoluyla Divan Kurulu'na sunulur.</div>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 38 — DİLEKÇE YAZILAMAYACAK HALLER</div>
+<div class="madde-metin">Bir dilekçe Divan Kurulu tarafından esastan reddedilmişse, aynı konu hakkında aynı üyeler tarafından ikinci kez dilekçe sunulamaz.</div>
+</div>
+</div>
+<!-- DOKUZUNCU KISIM -->
+<div class="kisim">
+<div class="kisim-ust">// DOKUZUNCU KISIM</div>
+<div class="kisim-baslik">Son Hükümler</div>
+<div class="madde">
+<div class="madde-no">// MADDE 39 — YÜRÜRLÜK</div>
+<div class="madde-metin">Bu İçtüzük, ilan edilecek tarihte yürürlüğe girer.</div>
+</div>
+<div class="madde">
+<div class="madde-no">// MADDE 40 — YÜRÜTME</div>
+<div class="madde-metin">Global Strateji Forumu İçtüzüğü, protokolce yetkilendirilmiş topluluk tarafından oluşturulan etkinlik içerisinde Divan Kurulu tarafından yürütülür.</div>
+</div>
+</div>
+<a class="bottom-back" href="index.html">← Ana Sayfaya Dön</a>
+</div>
+<script>
+  // Hamburger menü
+  function toggleHamburger() {
+    var nav = document.getElementById('navLinks');
+    var burger = document.getElementById('hamburger');
+    nav.classList.toggle('open');
+    burger.classList.toggle('open');
+  }
+  // Hakkımızda dropdown
+  function toggleDropdown(e) {
+    e.preventDefault();
+    var menu = document.getElementById('hakkindaMenu');
+    menu.classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    var menu = document.getElementById('hakkindaMenu');
+    var nav = document.getElementById('navLinks');
+    var burger = document.getElementById('hamburger');
+    if (menu && !menu.contains(e.target)) {
+      menu.classList.remove('open');
+    }
+    if (nav && burger && !nav.contains(e.target) && !burger.contains(e.target)) {
+      nav.classList.remove('open');
+      burger.classList.remove('open');
+    }
+  });
+  </script>
+<script>
+function toggleBasvuruDropdown(e) {
+  e.preventDefault();
+  var menu = document.getElementById('basvuruMenu');
+  menu.classList.toggle('open');
+}
+document.addEventListener('click', function(e) {
+  var menu = document.getElementById('basvuruMenu');
+  if (menu && !menu.contains(e.target)) {
+    menu.classList.remove('open');
+  }
+});
+</script>
+<footer>
+<div class="footer-inner">
+<div class="footer-brand">
+<img alt="GSF Logo" class="footer-logo" decoding="async" loading="lazy" src="logo.png"/>
+<div>
+<div class="footer-title">GLOBAL STRATEGY FORUM</div>
+<div class="footer-sub">Diplomatik Simülasyon &amp; Strateji</div>
+</div>
+</div>
+<div class="footer-links">
+<div class="footer-col">
+<div class="footer-col-title">Hakkımızda</div>
+<a href="gsf-nedir.html">GSF Nedir?</a>
+<a href="divan-kurulu.html">Divan Kurulu</a>
+<a href="ictuzuk.html">İçtüzük</a>
+<a href="sponsorlar.html">Sponsorlar</a>
+</div>
+<div class="footer-col">
+<div class="footer-col-title">Komisyonlar</div>
+<a href="komite-listesi.html">Tüm Komisyonlar</a>
+<a href="proje-ekibi.html">Proje Ekibi</a>
+</div>
+<div class="footer-col">
+<div class="footer-col-title">İletişim</div>
+<a href="mailto:gsfiletisim@gmail.com">gsfiletisim@gmail.com</a>
+<a href="https://www.instagram.com/gsfturkiye/" target="_blank">@gsfturkiye</a>
+<a href="basvuru.html">Başvuru Merkezi</a>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 Global Strategy Forum. Tüm hakları saklıdır.</span>
+<span style="opacity:0.4;">—</span>
+</div>
+</footer>
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Başa dön">↑</button>
+<script defer="True" src="app.js"></script></body>
+</html>

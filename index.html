@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+
+<html lang="tr">
+<head><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="favicon.png" rel="icon" type="image/png"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Global Strategy Forum</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&amp;family=Exo+2:wght@300;400;600;700;800&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #0d1b3e;
+      --navy-mid: #162347;
+      --navy-light: #1e2f5c;
+      --orange: #e07b20;
+      --orange-bright: #f59332;
+      --cream: #f0e6cc;
+      --cream-dim: #c8b98a;
+      --cyan: #00d4ff;
+      --cyan-dim: #0099bb;
+      --white: #ffffff;
+      --glass: rgba(255,255,255,0.04);
+      --glass-border: rgba(255,255,255,0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; max-width: 100%; }
+
+    body {
+      background: var(--navy);
+      color: var(--cream);
+      font-family: 'Exo 2', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4rem;
+      height: 70px;
+      background: rgba(13, 27, 62, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-circle {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+      border: 2px solid var(--orange);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700; font-size: 13px;
+      color: var(--orange); letter-spacing: 1px;
+    }
+
+    .nav-logo-text {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700; font-size: 16px;
+      color: var(--cream); letter-spacing: 2px;
+      text-transform: uppercase; line-height: 1.2;
+    }
+
+    .nav-logo-text span {
+      display: block; font-size: 10px;
+      color: var(--cyan); letter-spacing: 3px;
+    }
+
+    .nav-links {
+      display: flex; gap: 2.5rem; list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600; font-size: 13px;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--cream-dim); transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--orange); transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--cream); }
+    .nav-links a:hover::after { width: 100%; }
+
+
+    /* ─── DROPDOWN ─── */
+    .nav-item { position: relative; list-style: none; }
+
+    .nav-item .dropdown {
+      display: none;
+      position: absolute; top: calc(100% + 16px); left: 0;
+      background: rgba(13,27,62,0.97); backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-top: 2px solid var(--orange);
+      min-width: 200px; z-index: 999;
+    }
+
+    .nav-item.open .dropdown { display: block; }
+
+    .dropdown a {
+      display: block; padding: 12px 20px;
+      font-family: 'Rajdhani', sans-serif; font-weight: 600;
+      font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--cream-dim); text-decoration: none;
+      border-bottom: 1px solid var(--glass-border);
+      transition: color 0.2s, background 0.2s;
+    }
+    .dropdown a:last-child { border-bottom: none; }
+    .dropdown a:hover { color: var(--orange); background: rgba(224,123,32,0.06); }
+
+    .nav-arrow {
+      font-size: 9px; margin-left: 5px;
+      transition: transform 0.3s;
+      display: inline-block;
+    }
+    .nav-item.open .nav-arrow { transform: rotate(180deg); }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; padding: 0 4rem;
+    }
+
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridPan 20s linear infinite;
+    }
+
+    @keyframes gridPan {
+      0%   { background-position: 0 0; }
+      100% { background-position: 60px 60px; }
+    }
+
+    .hero-glow {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(224,123,32,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative; z-index: 1;
+      text-align: center; max-width: 900px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px; letter-spacing: 4px;
+      color: var(--cyan);
+      border: 1px solid rgba(0,212,255,0.3);
+      padding: 6px 16px; margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: 0.95; letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+
+    .hero-title .line-orange { color: var(--orange-bright); }
+    .hero-title .line-cream  { color: var(--cream); }
+
+    .hero-sub {
+      margin-top: 1.5rem; font-size: 1.05rem; font-weight: 300;
+      color: var(--cream-dim); letter-spacing: 1px;
+      max-width: 600px; margin-left: auto; margin-right: auto;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .hero-date {
+      margin-top: 2rem;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px; letter-spacing: 3px; color: var(--orange);
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex; gap: 1rem; justify-content: center;
+      animation: fadeUp 0.8s 0.6s ease both;
+    }
+
+    .btn-primary {
+      padding: 12px 32px; background: var(--orange);
+      color: var(--navy); font-family: 'Rajdhani', sans-serif;
+      font-weight: 700; font-size: 13px; letter-spacing: 2px;
+      text-transform: uppercase; text-decoration: none;
+      border: none; cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--orange-bright); transform: translateY(-2px); }
+
+    .btn-outline {
+      padding: 12px 32px; background: transparent;
+      color: var(--cream); font-family: 'Rajdhani', sans-serif;
+      font-weight: 700; font-size: 13px; letter-spacing: 2px;
+      text-transform: uppercase; text-decoration: none;
+      border: 1px solid rgba(240,230,204,0.3); cursor: pointer;
+      transition: border-color 0.3s, color 0.3s, transform 0.2s;
+    }
+
+    .btn-outline:hover { border-color: var(--cream); color: var(--white); transform: translateY(-2px); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9px; letter-spacing: 3px; color: var(--cream-dim);
+      opacity: 0.5; animation: fadeUp 1s 1s ease both;
+    }
+
+    .hero-scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(var(--cream-dim), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; }
+      50%       { opacity: 1; }
+    }
+
+    /* ─── SECTIONS ─── */
+    section { position: relative; z-index: 1; padding: 7rem 4rem; }
+
+    .section-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px; letter-spacing: 5px;
+      color: var(--cyan); text-transform: uppercase; margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      text-transform: uppercase; letter-spacing: 2px;
+      color: var(--cream); line-height: 1;
+    }
+
+    .section-title span { color: var(--orange); }
+
+    .divider { width: 60px; height: 2px; background: var(--orange); margin: 1.5rem 0 2.5rem; }
+
+    /* ─── ABOUT ─── */
+    .about { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%); }
+
+    .about-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: center;
+    }
+
+    .about-text p {
+      font-size: 1rem; font-weight: 300;
+      line-height: 1.9; color: var(--cream-dim); margin-bottom: 1rem;
+    }
+
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+    .stat-card {
+      background: var(--glass); border: 1px solid var(--glass-border);
+      padding: 1.5rem; position: relative; overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; width: 3px; height: 100%;
+      background: var(--orange);
+    }
+
+    .stat-num {
+      font-family: 'Rajdhani', sans-serif; font-weight: 700;
+      font-size: 2.5rem; color: var(--orange-bright); line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--cream-dim); margin-top: 0.25rem;
+    }
+
+    /* ─── COMMITTEES ─── */
+    .committees { background: var(--navy); }
+    .committees-inner { max-width: 1200px; margin: 0 auto; }
+
+    .committees-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .committee-card {
+      background: var(--glass); border: 1px solid var(--glass-border);
+      padding: 1.5rem 2rem; position: relative; overflow: hidden;
+      cursor: pointer; transition: border-color 0.3s, transform 0.3s;
+      display: flex; align-items: center; gap: 1rem;
+    }
+
+    .committee-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(13,27,62,0.88) 0%, rgba(13,27,62,0.70) 100%);
+      z-index: 0;
+      transition: background 0.3s;
+    }
+
+    .committee-card:hover::before {
+      background: linear-gradient(135deg, rgba(13,27,62,0.75) 0%, rgba(13,27,62,0.55) 100%);
+    }
+
+    .committee-card > * { position: relative; z-index: 1; }
+
+    .committee-card::after {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--orange), var(--cyan));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .committee-card:hover { border-color: rgba(224,123,32,0.4); transform: translateY(-3px); }
+    .committee-card:hover::after { transform: scaleX(1); }
+
+    .committee-icon { font-size: 1.8rem; flex-shrink: 0; }
+
+    .committee-name {
+      font-family: 'Rajdhani', sans-serif; font-weight: 700;
+      font-size: 1.2rem; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--cream); flex: 1;
+    }
+
+    .committee-arrow {
+      font-size: 1rem; color: var(--orange); opacity: 0.5;
+      transition: transform 0.3s, opacity 0.3s; flex-shrink: 0;
+    }
+    .committee-card:hover .committee-arrow { opacity: 1; transform: translateX(4px); }
+
+    /* ─── EVENTS ─── */
+    .events { background: linear-gradient(180deg, var(--navy-mid) 0%, var(--navy) 100%); }
+    .events-inner { max-width: 1200px; margin: 0 auto; }
+    .events-list { display: flex; flex-direction: column; gap: 1rem; }
+
+    .event-item {
+      display: grid; grid-template-columns: 100px 1fr auto;
+      align-items: center; gap: 2rem;
+      background: var(--glass); border: 1px solid var(--glass-border);
+      padding: 1.5rem 2rem; transition: border-color 0.3s;
+    }
+
+    .event-item:hover { border-color: rgba(224,123,32,0.4); }
+
+    .event-date-block {
+      text-align: center;
+      border-right: 1px solid var(--glass-border); padding-right: 2rem;
+    }
+
+    .event-day {
+      font-family: 'Rajdhani', sans-serif; font-weight: 700;
+      font-size: 2.5rem; color: var(--orange-bright); line-height: 1;
+    }
+
+    .event-month {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px; letter-spacing: 3px;
+      color: var(--cream-dim); text-transform: uppercase;
+    }
+
+    .event-title {
+      font-family: 'Rajdhani', sans-serif; font-weight: 600;
+      font-size: 1.15rem; letter-spacing: 1px;
+      color: var(--cream); margin-bottom: 0.25rem;
+    }
+
+    .event-loc { font-size: 0.8rem; color: var(--cream-dim); font-weight: 300; }
+
+    .event-badge {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9px; letter-spacing: 2px;
+      padding: 4px 10px;
+      border: 1px solid var(--orange); color: var(--orange); white-space: nowrap;
+    }
+
+    /* ─── TEAM ─── */
+    .team { background: var(--navy); }
+    .team-inner { max-width: 1200px; margin: 0 auto; }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+
+    .team-card { position: relative; overflow: hidden; cursor: pointer; }
+
+    .team-photo {
+      width: 100%; aspect-ratio: 3/4;
+      object-fit: cover; display: block;
+      filter: grayscale(30%); transition: filter 0.4s;
+    }
+
+    .team-card:hover .team-photo { filter: grayscale(0%); }
+
+    .team-photo-placeholder {
+      width: 100%; aspect-ratio: 3/4;
+      background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+      border: 1px solid var(--glass-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; color: var(--navy-light);
+    }
+
+    .team-info { padding: 1rem 0 0; }
+
+    .team-name {
+      font-family: 'Rajdhani', sans-serif; font-weight: 700;
+      font-size: 1.1rem; letter-spacing: 1px; color: var(--cream);
+    }
+
+    .team-role {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9px; letter-spacing: 2px;
+      color: var(--orange); text-transform: uppercase; margin-top: 4px;
+    }
+
+
+    /* ─── TEAM BANNER ─── */
+    .team-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--glass); border: 1px solid var(--glass-border);
+      padding: 2.5rem 3rem; cursor: pointer;
+      transition: border-color 0.3s, transform 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .team-banner::after {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--orange), var(--cyan));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .team-banner:hover { border-color: rgba(224,123,32,0.5); transform: translateY(-2px); }
+    .team-banner:hover::after { transform: scaleX(1); }
+    .team-banner-tag {
+      font-family: 'Share Tech Mono', monospace; font-size: 10px;
+      letter-spacing: 4px; color: var(--cyan); margin-bottom: 0.5rem;
+    }
+    .team-banner-title {
+      font-family: 'Rajdhani', sans-serif; font-weight: 700;
+      font-size: 2rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--cream);
+    }
+    .team-banner-sub {
+      font-family: 'Share Tech Mono', monospace; font-size: 11px;
+      color: var(--cream-dim); letter-spacing: 2px; margin-top: 0.5rem;
+    }
+    .team-banner-arrow {
+      font-size: 2rem; color: var(--orange); opacity: 0.6;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .team-banner:hover .team-banner-arrow { opacity: 1; transform: translateX(6px); }
+    /* ─── CONTACT ─── */
+    .contact { background: linear-gradient(180deg, var(--navy-mid) 0%, var(--navy) 100%); }
+
+    .contact-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: start;
+    }
+
+    .contact-info p {
+      font-size: 0.95rem; font-weight: 300;
+      line-height: 1.8; color: var(--cream-dim); margin-bottom: 2rem;
+    }
+
+    .contact-detail {
+      display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+    }
+
+    .contact-detail-icon {
+      width: 36px; height: 36px;
+      border: 1px solid var(--glass-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; color: var(--orange); flex-shrink: 0;
+    }
+
+    .contact-detail-text { font-size: 0.9rem; color: var(--cream-dim); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+
+    .form-field label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9px; letter-spacing: 3px;
+      color: var(--cream-dim); text-transform: uppercase;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      background: var(--glass); border: 1px solid var(--glass-border);
+      color: var(--cream); padding: 10px 14px;
+      font-family: 'Exo 2', sans-serif; font-size: 0.9rem;
+      outline: none; transition: border-color 0.3s; resize: none;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus { border-color: rgba(224,123,32,0.5); }
+
+    .form-field textarea { min-height: 120px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: rgba(0,0,0,0.4);
+      border-top: 1px solid var(--glass-border);
+      padding: 2rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      position: relative; z-index: 1;
+    }
+
+    .footer-copy {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px; letter-spacing: 2px; color: var(--cream-dim); opacity: 0.5;
+    }
+
+    .footer-links { display: flex; gap: 1.5rem; }
+
+    .footer-links a {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px; letter-spacing: 2px;
+      color: var(--cream-dim); text-decoration: none; opacity: 0.5; transition: opacity 0.3s;
+    }
+
+    .footer-links a:hover { opacity: 1; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── HAMBURGEr MENÜ ─── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      z-index: 1001;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--cream);
+      transition: all 0.3s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ─── RESPONSIVE ─── */
+    @media only screen and (max-width: 900px) {
+      nav { padding: 0 1.5rem; }
+      .hamburger { display: flex; }
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 70px; left: 0; right: 0;
+        background: rgba(13,27,62,0.98);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--glass-border);
+        flex-direction: column;
+        gap: 0;
+        padding: 1rem 0;
+        z-index: 999;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; }
+      .nav-links a {
+        display: block;
+        padding: 1rem 2rem;
+        border-bottom: 1px solid var(--glass-border);
+        font-size: 14px;
+      }
+      .nav-item .dropdown {
+        position: static;
+        border: none;
+        border-top: none;
+        background: rgba(0,0,0,0.2);
+        backdrop-filter: none;
+      }
+      .dropdown a { padding: 0.75rem 3rem; }
+      section { padding: 5rem 1.5rem; }
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .mektup-inner { padding: 4rem 1.5rem !important; }
+      .mektup-kutu { padding: 2rem 1.5rem !important; }
+      
+      footer { padding: 1.5rem; flex-direction: column; gap: 1rem; text-align: center; }
+      .event-item { grid-template-columns: 80px 1fr; }
+      .event-badge { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid var(--glass-border);
+    padding: 4rem 0 2rem;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .footer-inner, .footer-bottom {
+    padding-left: 4rem;
+    padding-right: 4rem;
+    box-sizing: border-box;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--glass-border);
+    box-sizing: border-box;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .footer-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+  .footer-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--cream);
+  }
+  .footer-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--cream-dim);
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .footer-col-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+  .footer-col a {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--cream-dim);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--cyan); }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 2rem auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: flex-start;
+    align-items: center;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--cream-dim);
+    opacity: 0.6;
+  }
+  @media (max-width: 900px) {
+    footer { padding: 3rem 0 2rem; }
+    .footer-inner, .footer-bottom { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2rem; max-width: 100%; }
+    .footer-links { grid-template-columns: 1fr; gap: 1.5rem; }
+    .footer-bottom { flex-direction: column; gap: 0.25rem; text-align: left; }
+    .footer-col a { word-break: break-all; }
+  }
+  @media (max-width: 600px) {
+    .footer-inner, .footer-bottom { padding-left: 1rem; padding-right: 1rem; }
+    .footer-links { grid-template-columns: 1fr; gap: 1rem; }
+    .footer-col-title { margin-top: 0.5rem; }
+    .footer-col a { word-break: break-all; font-size: 11px; }
+    .footer-bottom { font-size: 10px; word-break: break-word; }
+  }
+
+  /* ─── BACK TO TOP ─── */
+  .back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 44px;
+    height: 44px;
+    background: var(--orange);
+    color: var(--navy);
+    border: none;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+  }
+  .back-to-top:hover { transform: translateY(-3px); }
+
+    @media (max-width: 480px) {
+      nav { padding: 0 1rem; }
+      .logo-text .main { font-size: 13px; }
+      .logo-text .sub { font-size: 9px; }
+      section { padding: 4rem 1rem; }
+      .hero-content { padding: 0 1rem; }
+      .hero-title { font-size: clamp(2rem, 12vw, 3rem); }
+      .hero-quote { font-size: 11px; padding: 0.75rem 1rem; }
+      .section-title { font-size: clamp(1.8rem, 10vw, 3rem); }
+      .stat-card { padding: 1.25rem; }
+      .stat-num { font-size: 2rem; }
+      .committee-card { padding: 1rem 1.25rem; }
+      .contact-inner { gap: 2rem; }
+      .contact-info h3 { font-size: 1.2rem; }
+      .footer-inner { gap: 1.5rem; }
+      .footer-links { grid-template-columns: 1fr; gap: 0.5rem; }
+      .footer-col { padding-bottom: 0.75rem; }
+      .footer-bottom { font-size: 10px; }
+      .back-to-top { bottom: 1rem; right: 1rem; width: 38px; height: 38px; font-size: 16px; }
+      .team-banner { padding: 1.25rem 1.5rem; }
+      .team-banner-title { font-size: 1.2rem; }
+      .btn-primary, .btn-secondary { padding: 0.75rem 1.5rem; font-size: 12px; }
+      .cta-box { padding: 2rem 1rem; }
+      .mektup-inner { padding: 3rem 1rem !important; }
+      .mektup-kutu { padding: 1.25rem 1rem !important; }
+      .form-row { grid-template-columns: 1fr; }
+      .category-card { min-height: unset; }
+      .step-item { gap: 1rem; }
+      .step-num { font-size: 2rem; width: 40px; }
+      .why-grid { grid-template-columns: 1fr; }
+      .category-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+<meta content="Global Strateji Forumu, GSF, model birleşmiş milletler, MUN, diplomasi, yapay zeka, GSF-AI, strateji, simülasyon, İstanbul, İstanbul Üniversitesi, uluslararası ilişkiler, delege, komisyon, divan kurulu, liderlik, genç liderler, diplomatik simülasyon, politika, güvenlik, ekonomi, adalet, savunma, dışişleri, başkanlık komisyonu, konferans, öğrenci etkinliği, forum, strateji forumu, global strateji, yapay zeka entegrasyonu, kriz yönetimi, müzakere, uluslararası hukuk, Global Strategy Forum, model united nations, diplomacy, artificial intelligence, AI, strategy, simulation, Istanbul, Istanbul University, international relations, delegate, commission, board, leadership, young leaders, diplomatic simulation, policy, security, economics, justice, defense, interior affairs, presidential commission, conference, student event, strategy forum, global strategy, AI integration, crisis management, negotiation, international law" name="keywords"/>
+<meta content="Global Strateji Forumu (GSF), yapay zeka entegrasyonuyla dünyanın ilk diplomatik simülasyon deneyimini sunuyor. 22-26 Nisan İstanbul'da, 5 komisyon ve 25 ülkeyle stratejinin yeni çağına katıl." name="description"/>
+<meta content="Global Strateji Forumu" name="author"/>
+<meta content="Global Strateji Forumu | GSF" property="og:title"/>
+<meta content="Global Strateji Forumu (GSF), yapay zeka entegrasyonuyla dünyanın ilk diplomatik simülasyon deneyimini sunuyor. 22-26 Nisan İstanbul'da, 5 komisyon ve 25 ülkeyle stratejinin yeni çağına katıl." property="og:description"/>
+<meta content="website" property="og:type"/>
+<link href="style.css" rel="stylesheet"/>
+<link href="favicon.png" rel="icon" type="image/png"/>
+</link><meta content="#0d1b3e" name="theme-color"/><meta content="dark" name="color-scheme"/><meta content="telephone=no" name="format-detection"/><meta content="tr_TR" property="og:locale"/><link href="upgrade.css" rel="stylesheet"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="Global Strategy Forum" property="og:site_name"/><meta content="@globalstrategyforum" name="twitter:site"/><meta content="GSF" name="apple-mobile-web-app-title"/></head>
+<body class="main-page"><a class="skip-link" href="#main-content">Ana içeriğe geç</a><div aria-hidden="true" class="site-progress"><div class="site-progress__bar"></div></div>
+<!-- NAV -->
+<nav>
+    <a href="#" class="nav-logo">
+      <img src="logo.png" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--orange);" alt="GSF Logo"/>
+      <div class="nav-logo-text">
+        Global Strategy
+        <span>Forum</span>
+      </div>
+    </a>
+    <div class="hamburger" id="hamburger" onclick="toggleHamburger()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li class="nav-item" id="hakkindaMenu">
+        <a href="#hakkimizda" onclick="toggleDropdown(event)">Hakkımızda <span class="nav-arrow">▼</span></a>
+        <div class="dropdown">
+          <a href="gsf-nedir.html">GSF Nedir?</a>
+          <a href="divan-kurulu.html">Divan Kurulu</a>
+          <a href="ictuzuk.html">İçtüzük</a>
+          <a href="sponsorlar.html">Sponsorlar</a>
+        </div>
+      </li>
+      <li><a href="komite-listesi.html">Komisyonlar</a></li>
+      <li class="nav-item" id="basvuruMenu">
+        <a href="#" onclick="toggleBasvuruDropdown(event)">Başvuru & İletişim <span class="nav-arrow">▼</span></a>
+        <div class="dropdown">
+          <a href="#iletisim">İletişim</a>
+          <a href="basvuru.html">Başvuru Merkezi</a>
+          <a href="katilimci-rehberi.html">Katılımcı Rehberi</a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+<!-- HERO -->
+<section class="hero" id="main-content">
+<div class="hero-grid"></div>
+<div class="hero-glow"></div>
+<!-- İstanbul Silueti + Teknoloji Animasyonu -->
+<!-- Video Arka Plan: İstanbul -->
+<video aria-label="Dekoratif arka plan videosu 1" autoplay="" loop="" muted="" playsinline="" poster="img-hero-bg3.jpg" preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0.45;" webkit-playsinline="">
+<source src="hero-bg.mp4" type="video/mp4"/>
+</video>
+<!-- Video Üst Katman: Dijital/Teknoloji -->
+<video aria-label="Dekoratif arka plan videosu 2" autoplay="" loop="" muted="" playsinline="" poster="img-hero-bg3.jpg" preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0.2;mix-blend-mode:screen;" webkit-playsinline="">
+<source src="hero-tech.mp4" type="video/mp4"/>
+</video>
+<!-- Overlay: yazıları okunaklı yapar -->
+<div style="position:absolute;inset:0;z-index:2;background:linear-gradient(to bottom, rgba(13,27,62,0.45) 0%, rgba(13,27,62,0.80) 100%);"></div>
+<!-- Canvas animasyonu (hafif) -->
+<canvas id="heroCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;opacity:0.18;"></canvas>
+<div class="hero-content" style="position:relative;z-index:4;">
+<div class="hero-tag">// İLK YAPAY ZEKA ENTEGRELİ DİPLOMASİ DENEYİMİ</div>
+<h1 class="hero-title">
+<span class="line-cream">Global</span><br/>
+<span class="line-orange">Strategy</span><br/>
+<span class="line-cream">Forum</span>
+</h1>
+<p class="hero-sub">Diplomasi, dijital zeka ve stratejik düşüncenin kesiştiği noktada geleceği şekillendiriyoruz.</p>
+<div class="hero-date">// 22 – 26 NİSAN · İSTANBUL</div>
+<div class="hero-cta">
+<a class="btn-primary" href="gsf-nedir.html">Keşfet</a>
+<a class="btn-outline" href="komite-listesi.html">Komisyonlar</a>
+</div>
+</div>
+</section>
+<!-- HAKKIMIZDA -->
+<!-- PROJE EKİBİNDEN MEKTUP -->
+<section id="mektup" style="background: var(--navy);">
+<div class="mektup-inner" style="max-width: 900px; margin: 0 auto; padding: 6rem 4rem;">
+<div class="reveal">
+<div class="section-label">// proje ekibinden mektup</div>
+<h2 class="section-title">Proje Ekibinden<br/><span>Mektup</span></h2>
+<div class="divider"></div>
+</div>
+<div class="reveal mektup-kutu" style="
+        background: var(--glass); border: 1px solid var(--glass-border);
+        border-left: 3px solid var(--orange);
+        padding: 3rem; margin-top: 1rem;
+      ">
+<div style="font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:3px; color:var(--cyan); margin-bottom:2rem;">
+          // PROJE EKİBİ'NDEN KATILIMCILARIMIZA MEKTUP
+        </div>
+<p style="font-size:1rem; font-weight:600; color:var(--cream); line-height:1.8; margin-bottom:1.5rem;">
+          Saygıdeğer Katılımcılar, Değerli Stratejistler ve Yarının Liderleri,
+        </p>
+<p style="font-size:0.95rem; font-weight:300; color:var(--cream-dim); line-height:1.9; margin-bottom:1.25rem;">
+          Küresel sistemin daha önce hiç olmadığı kadar hızlı dönüştüğü, sınırların ve stratejilerin yeniden tanımlandığı bir çağda yaşıyoruz. Bugünün dünyasında diplomasi, artık sadece masa başında yürütülen bir müzakere süreci değil; verinin, teknolojinin ve tecrübenin harmanlandığı karmaşık bir satranç tahtasıdır. Global Strateji Forumu (GSF), tam da bu noktada, geleneksel simülasyon kültürünü bir adım öteye taşıyarak sizlere geleceğin "Devlet Aklını" deneyimleme fırsatı sunuyor.
+        </p>
+<!-- Mobilde gizlenecek kısım -->
+<div id="mektupDevami" style="display:block;">
+<p style="font-size:0.95rem; font-weight:300; color:var(--cream-dim); line-height:1.9; margin-bottom:1.25rem;">
+            GSF'yi kurgularken tek bir amacımız vardı: Katılımcılarımıza sadece bir delege olduklarını değil, dünya tarihine yön verebilecek birer karar verici olduklarını hissettirmek. Bu vizyon doğrultusunda, dünyada bir ilki gerçekleştirerek kendi geliştirdiğimiz GSF-AI (Yapay Zeka) entegrasyonunu forumun kalbine yerleştirdik. Attığınız her imzanın, aldığınız her ekonomik kararın ve kurguladığınız her askeri stratejinin küresel dengelerdeki gerçek etkilerini anlık olarak göreceğiniz bu platform, sizlere hataya yer bırakmayan bir gerçeklik sunuyor.
+          </p>
+<p style="font-size:0.95rem; font-weight:300; color:var(--cream-dim); line-height:1.9; margin-bottom:1.25rem;">
+            Bizim için GSF, sadece akademik bir tatbikat değil; bugünün siyasi liderleri, diplomatları ve bürokratları ile yarının parlayan zihinleri arasında kurulan sarsılmaz bir <em style="color:var(--cream);">"Tecrübe Köprüsü"</em>dür. Burada, 25 kilit aktörün temsil edildiği 5 farklı komisyonda, mevcut devlet ricalinin ağırlığı ile sizin vizyoner bakış açınız aynı potada eriyecek.
+          </p>
+<p style="font-size:0.95rem; font-weight:300; color:var(--cream-dim); line-height:1.9; margin-bottom:1.25rem;">
+            Foruma adım attığınız andan itibaren, tüzüğümüzün sarsılmaz disiplini ve Divan Kurulumuzun rehberliği altında, bir devlet yönetiminin en mikro dengelerinden en makro stratejilerine kadar her aşamaya tanıklık edeceksiniz. Sizleri sadece konuşmaya değil; analiz etmeye, strateji üretmeye ve dünyayı yönetmeye davet ediyoruz.
+          </p>
+<p style="font-size:0.95rem; font-weight:300; color:var(--cream-dim); line-height:1.9; margin-bottom:2rem;">
+            Kelimelerinizin diplomasiye, fikirlerinizin geleceğe dönüştüğü bu eşsiz zirvede sizleri aramızda görmek için sabırsızlanıyoruz.
+          </p>
+<p style="font-size:0.95rem; font-weight:300; color:var(--cream-dim); line-height:1.9; margin-bottom:0.5rem;">
+            Stratejinin yeni çağında buluşmak üzere.
+          </p>
+<p style="font-family:'Rajdhani',sans-serif; font-weight:700; font-size:1rem; letter-spacing:2px; text-transform:uppercase; color:var(--orange); margin-top:1.5rem;">
+            Saygılarımızla,<br/>GSF Proje Ekibi
+          </p>
+</div>
+<!-- Mobilde görünecek "Devamını Oku" butonu -->
+<div id="mektupToggle" style="display:none; margin-top:1.5rem; text-align:center;">
+<button id="mektupBtn" onclick="toggleMektup()" style="
+            background: transparent;
+            border: 1px solid var(--orange);
+            color: var(--orange);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 3px;
+            padding: 10px 24px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s;
+          ">// DEVAMINI OKU →</button>
+</div>
+</div>
+<script>
+        function checkMektupMobile() {
+          var toggle = document.getElementById('mektupToggle');
+          var devami = document.getElementById('mektupDevami');
+          if (window.innerWidth <= 768) {
+            toggle.style.display = 'block';
+            devami.style.display = 'none';
+          } else {
+            toggle.style.display = 'none';
+            devami.style.display = 'block';
+          }
+        }
+        function toggleMektup() {
+          var devami = document.getElementById('mektupDevami');
+          var btn = document.getElementById('mektupBtn');
+          if (devami.style.display === 'none') {
+            devami.style.display = 'block';
+            btn.textContent = '// DAHA AZ GÖSTER ↑';
+          } else {
+            devami.style.display = 'none';
+            btn.textContent = '// DEVAMINI OKU →';
+          }
+        }
+        checkMektupMobile();
+        window.addEventListener('resize', checkMektupMobile);
+      </script>
+</div>
+</section>
+<section class="about" id="hakkimizda">
+<div class="about-inner">
+<div class="about-text reveal">
+<div class="section-label">// 001 — hakkımızda</div>
+<h2 class="section-title">Misyon &amp;<br/><span>Vizyon</span></h2>
+<div class="divider"></div>
+<p>Global Strategy Forum, diplomasi, uluslararası ilişkiler ve dijital zeka alanlarını tek bir çatı altında buluşturan; Türkiye'de bir ilki temsil eden özgün bir strateji platformudur.</p>
+<p>Geleceğin liderlerini bugünden yetiştirmeyi hedefleyen GSF, katılımcılarına gerçek dünya sorunlarını simüle eden komisyon deneyimleri, uluslararası platformlarda kendini ifade etme fırsatları ve disiplinlerarası bir bakış açısı sunar.</p>
+<p>Köklü akademik değerleri dijital çağın vizyonuyla harmanlayan GSF, yalnızca bir konferans değil; bir hareket, bir topluluk, bir dönüşüm platformudur.</p>
+</div>
+<div class="about-stats reveal">
+<div class="stat-card">
+<div class="stat-num">5</div>
+<div class="stat-label">Gün · Konferans</div>
+</div>
+<div class="stat-card">
+<div class="stat-num">5</div>
+<div class="stat-label">Aktif Komite</div>
+</div>
+<div class="stat-card">
+<div class="stat-num">200+</div>
+<div class="stat-label">Delege</div>
+</div>
+<div class="stat-card">
+<div class="stat-num">30+</div>
+<div class="stat-label">Üniversite</div>
+</div>
+</div>
+</div>
+</section>
+<!-- HAKKIMIZDA -->
+<!-- KOMİTELER -->
+<section class="committees" id="komiteler">
+<div class="committees-inner">
+<div class="reveal">
+<div class="section-label">// 002 — komisyonlar</div>
+<h2 class="section-title">Komis<span>yonlar</span></h2>
+<div class="divider"></div>
+</div>
+<div class="team-banner reveal" onclick="window.location.href='komite-listesi.html'">
+<div class="team-banner-left">
+<div class="team-banner-tag">// KOMİSYONLAR</div>
+<div class="team-banner-title">Komisyonlar</div>
+<div class="team-banner-sub">Tüm komisyonları görmek için tıklayın</div>
+</div>
+<div class="team-banner-arrow">→</div>
+</div>
+</div>
+</section>
+<!-- DİVAN KURULU -->
+<section class="committees" id="divan-kurulu-section">
+<div class="committees-inner">
+<div class="reveal">
+<div class="section-label">// 003 — divan kurulu</div>
+<h2 class="section-title">Divan<br/><span>Kurulu</span></h2>
+<div class="divider"></div>
+</div>
+<div class="team-banner reveal" onclick="window.location.href='divan-kurulu.html'">
+<div class="team-banner-left">
+<div class="team-banner-tag">// DİVAN KURULU</div>
+<div class="team-banner-title">Divan Kurulu</div>
+<div class="team-banner-sub">Divan Kurulu hakkında bilgi almak için tıklayın</div>
+</div>
+<div class="team-banner-arrow">→</div>
+</div>
+</div>
+</section>
+<!-- İLETİŞİM -->
+<section class="contact" id="iletisim">
+<div class="contact-inner">
+<div class="reveal">
+<div class="section-label">// 004 — iletişim</div>
+<h2 class="section-title">Bize<br/><span>Ulaşın</span></h2>
+<div class="divider"></div>
+<p>Sorularınız, iş birliği teklifleriniz veya delegelik başvurularınız için bizimle iletişime geçebilirsiniz.</p>
+<div class="contact-detail">
+<div class="contact-detail-icon">✉</div>
+<div class="contact-detail-text"><a href="mailto:gsfiletisim@gmail.com" style="color:var(--cyan);text-decoration:none;">gsfiletisim@gmail.com</a></div>
+</div>
+
+<div class="contact-detail">
+<div class="contact-detail-icon">🔗</div>
+<div class="contact-detail-text"><a href="https://www.instagram.com/gsfturkiye/" style="color:var(--cyan);text-decoration:none;" target="_blank">instagram.com/gsfturkiye</a></div>
+</div>
+</div>
+<form action="https://formspree.io/f/YOUR_FORM_ID" class="contact-form reveal" method="POST">
+<input name="_subject" type="hidden" value="GSF İletişim Formu"/>
+<input name="_language" type="hidden" value="tr"/>
+<div class="form-row">
+<div class="form-field">
+<label>Ad</label>
+<input name="ad" placeholder="Adınız" required="" type="text">
+</input></div>
+<div class="form-field">
+<label>Soyad</label>
+<input name="soyad" placeholder="Soyadınız" required="" type="text">
+</input></div>
+</div>
+<div class="form-field">
+<label>E-posta</label>
+<input name="email" placeholder="e-posta@ornek.com" required="" type="email"/>
+</div>
+<div class="form-field">
+<label>Konu</label>
+<input name="konu" placeholder="Mesajınızın konusu" type="text"/>
+</div>
+<div class="form-field">
+<label>Mesaj</label>
+<textarea name="mesaj" placeholder="Mesajınızı buraya yazın..." required=""></textarea>
+</div>
+<button class="btn-primary" style="width:100%;border:none;font-size:13px;cursor:pointer;padding:14px;" type="submit">
+          GÖNDER →
+        </button>
+</form>
+</div>
+</section>
+<!-- FOOTER -->
+<footer>
+<div class="footer-inner">
+<div class="footer-brand">
+<img alt="GSF Logo" class="footer-logo" decoding="async" loading="lazy" src="logo.png"/>
+<div>
+<div class="footer-title">GLOBAL STRATEGY FORUM</div>
+<div class="footer-sub">Diplomatik Simülasyon &amp; Strateji</div>
+</div>
+</div>
+<div class="footer-links">
+<div class="footer-col">
+<div class="footer-col-title">Hakkımızda</div>
+<a href="gsf-nedir.html">GSF Nedir?</a>
+<a href="divan-kurulu.html">Divan Kurulu</a>
+<a href="ictuzuk.html">İçtüzük</a>
+<a href="sponsorlar.html">Sponsorlar</a>
+</div>
+<div class="footer-col">
+<div class="footer-col-title">Komisyonlar</div>
+<a href="komite-listesi.html">Tüm Komisyonlar</a>
+<a href="proje-ekibi.html">Proje Ekibi</a>
+</div>
+<div class="footer-col">
+<div class="footer-col-title">İletişim</div>
+<a href="mailto:gsfiletisim@gmail.com">gsfiletisim@gmail.com</a>
+<a href="https://www.instagram.com/gsfturkiye/" target="_blank">@gsfturkiye</a>
+<a href="basvuru.html">Başvuru Merkezi</a>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 Global Strategy Forum. Tüm hakları saklıdır.</span>
+<span style="opacity:0.4;">—</span>
+</div>
+</footer>
+<script>
+  // ─── KONFERANS SALONU + DÜNYA HARİTASI + TEKNOLOJİ ANİMASYONU ───
+  (function() {
+    const canvas = document.getElementById('heroCanvas');
+    const ctx = canvas.getContext('2d');
+    let t = 0;
+
+    function resize() {
+      canvas.width  = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    resize();
+    window.addEventListener('resize', () => { resize(); });
+
+    const W = () => canvas.width;
+    const H = () => canvas.height;
+
+    // ── Dünya haritası kıta outline noktaları (basitleştirilmiş) ──
+    // Merkez ekrana yansıtılmış holografik harita
+    const continents = [
+      // Kuzey Amerika
+      [[0.08,0.22],[0.09,0.18],[0.13,0.16],[0.18,0.14],[0.22,0.16],[0.24,0.20],[0.22,0.26],[0.19,0.30],[0.16,0.34],[0.13,0.32],[0.10,0.28],[0.08,0.22]],
+      // Güney Amerika
+      [[0.17,0.38],[0.20,0.35],[0.24,0.36],[0.26,0.42],[0.25,0.50],[0.22,0.56],[0.19,0.58],[0.16,0.54],[0.15,0.46],[0.17,0.38]],
+      // Avrupa
+      [[0.42,0.16],[0.44,0.13],[0.48,0.12],[0.52,0.14],[0.54,0.18],[0.52,0.22],[0.48,0.24],[0.44,0.22],[0.42,0.16]],
+      // Afrika
+      [[0.44,0.26],[0.48,0.24],[0.52,0.26],[0.54,0.32],[0.53,0.40],[0.50,0.48],[0.46,0.52],[0.43,0.48],[0.42,0.40],[0.43,0.32],[0.44,0.26]],
+      // Asya
+      [[0.54,0.14],[0.60,0.12],[0.68,0.13],[0.74,0.16],[0.78,0.20],[0.76,0.26],[0.70,0.30],[0.64,0.32],[0.58,0.30],[0.54,0.26],[0.52,0.20],[0.54,0.14]],
+      // Avustralya
+      [[0.72,0.46],[0.76,0.44],[0.80,0.46],[0.82,0.50],[0.80,0.54],[0.76,0.56],[0.72,0.54],[0.70,0.50],[0.72,0.46]],
+    ];
+
+    // Harita bağlantı noktaları (önemli şehirler arası çizgiler)
+    const connections = [
+      [0.50,0.18, 0.20,0.24], // Avrupa - K.Amerika
+      [0.50,0.18, 0.48,0.30], // Avrupa - Afrika
+      [0.54,0.18, 0.62,0.20], // Avrupa - Asya
+      [0.62,0.20, 0.74,0.46], // Asya - Avustralya
+      [0.20,0.24, 0.20,0.40], // K.Amerika - G.Amerika
+      [0.48,0.30, 0.62,0.20], // Afrika - Asya
+    ];
+
+    // Akan paketler (bağlantı çizgileri üzerinde)
+    const packets = connections.map(c => ({
+      x1: c[0], y1: c[1], x2: c[2], y2: c[3],
+      t: Math.random(),
+      speed: 0.002 + Math.random() * 0.002,
+    }));
+
+    // ── Holografik çemberler (radar dalgaları) ──
+    const rings = [
+      { cx: 0.5, cy: 0.38, maxR: 0.22, phase: 0,      speed: 0.008 },
+      { cx: 0.5, cy: 0.38, maxR: 0.22, phase: Math.PI, speed: 0.008 },
+    ];
+
+    // ── Floating partiküller ──
+    const particles = Array.from({length: 60}, () => ({
+      x: Math.random(), y: Math.random(),
+      vx: (Math.random()-0.5)*0.00025,
+      vy: (Math.random()-0.5)*0.00025,
+      r: Math.random()*1.2+0.3,
+      pulse: Math.random()*Math.PI*2,
+      type: Math.random() > 0.5 ? 'c' : 'o',
+    }));
+
+    // ── Zemin ızgarası (derinlik hissi) ──
+    function drawFloorGrid() {
+      const w = W(), h = H();
+      const baseY = h * 0.82;
+      const vp = { x: w * 0.5, y: baseY * 0.4 }; // vanishing point
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(0,180,200,0.07)';
+      ctx.lineWidth = 0.8;
+
+      // Yatay çizgiler
+      for (let i = 0; i <= 12; i++) {
+        const y = baseY + (h - baseY) * (i / 12);
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+      // Perspektif dikey çizgiler
+      for (let i = -10; i <= 10; i++) {
+        const bx = w * 0.5 + i * w * 0.08;
+        ctx.beginPath();
+        ctx.moveTo(vp.x, vp.y);
+        ctx.lineTo(bx, h);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // ── Holografik ekran arka planı ──
+    function drawScreen() {
+      const w = W(), h = H();
+      const sx = w*0.22, sy = h*0.08, sw = w*0.56, sh = h*0.55;
+
+      ctx.save();
+      // Ekran glow
+      const grd = ctx.createRadialGradient(w*0.5, h*0.35, 0, w*0.5, h*0.35, w*0.35);
+      grd.addColorStop(0, 'rgba(0,160,180,0.10)');
+      grd.addColorStop(0.5, 'rgba(0,100,140,0.05)');
+      grd.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = grd;
+      ctx.fillRect(0, 0, w, h);
+
+      // Ekran çerçevesi
+      ctx.strokeStyle = 'rgba(0,210,255,0.15)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(sx, sy, sw, sh);
+
+      // Ekran scan line animasyonu
+      const scanY = sy + ((t * 0.4) % 1) * sh;
+      const scanGrd = ctx.createLinearGradient(0, scanY - 8, 0, scanY + 8);
+      scanGrd.addColorStop(0, 'rgba(0,210,255,0)');
+      scanGrd.addColorStop(0.5, 'rgba(0,210,255,0.08)');
+      scanGrd.addColorStop(1, 'rgba(0,210,255,0)');
+      ctx.fillStyle = scanGrd;
+      ctx.fillRect(sx, scanY - 8, sw, 16);
+
+      ctx.restore();
+    }
+
+    // ── Dünya haritası ──
+    function drawWorldMap() {
+      const w = W(), h = H();
+      // Harita alanı: ekranın ortası
+      const mx = w*0.22, my = h*0.10, mw = w*0.56, mh = h*0.50;
+
+      ctx.save();
+
+      continents.forEach((points, ci) => {
+        ctx.beginPath();
+        points.forEach((p, i) => {
+          const px = mx + p[0] * mw;
+          const py = my + p[1] * mh * 1.2;
+          i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        });
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(0,190,220,0.07)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0,210,255,0.25)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+
+      // Bağlantı çizgileri (yay şeklinde)
+      connections.forEach(c => {
+        const x1 = mx + c[0]*mw, y1 = my + c[1]*mh*1.2;
+        const x2 = mx + c[2]*mw, y2 = my + c[3]*mh*1.2;
+        const cpx = (x1+x2)/2, cpy = Math.min(y1,y2) - 30;
+
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.quadraticCurveTo(cpx, cpy, x2, y2);
+        ctx.strokeStyle = 'rgba(0,210,255,0.12)';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+
+        // Nokta işaretçiler
+        [x1,y1,x2,y2].forEach((_, pi) => {
+          if (pi%2===0) {
+            ctx.beginPath();
+            ctx.arc(pi===0?x1:x2, pi===0?y1:y2, 2.5, 0, Math.PI*2);
+            ctx.fillStyle = 'rgba(0,210,255,0.5)';
+            ctx.fill();
+          }
+        });
+      });
+
+      ctx.restore();
+    }
+
+    // ── Akan paketler ──
+    function drawPackets() {
+      const w = W(), h = H();
+      const mx = w*0.22, my = h*0.10, mw = w*0.56, mh = h*0.50;
+
+      packets.forEach(p => {
+        p.t += p.speed;
+        if (p.t > 1) p.t = 0;
+
+        const x1 = mx + p.x1*mw, y1 = my + p.y1*mh*1.2;
+        const x2 = mx + p.x2*mw, y2 = my + p.y2*mh*1.2;
+        const cpx = (x1+x2)/2, cpy = Math.min(y1,y2) - 30;
+
+        // Bezier üzerinde konum
+        const tt = p.t;
+        const bx = (1-tt)*(1-tt)*x1 + 2*(1-tt)*tt*cpx + tt*tt*x2;
+        const by2 = (1-tt)*(1-tt)*y1 + 2*(1-tt)*tt*cpy + tt*tt*y2;
+
+        ctx.beginPath();
+        ctx.arc(bx, by2, 2.5, 0, Math.PI*2);
+        ctx.fillStyle = 'rgba(0,230,255,0.8)';
+        ctx.fill();
+
+        // Parlama halkası
+        ctx.beginPath();
+        ctx.arc(bx, by2, 5, 0, Math.PI*2);
+        ctx.strokeStyle = 'rgba(0,230,255,0.2)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+    }
+
+    // ── Radar halkaları ──
+    function drawRadar() {
+      const w = W(), h = H();
+      const mx = w*0.22, my = h*0.10, mw = w*0.56, mh = h*0.50;
+
+      rings.forEach(ring => {
+        ring.phase += ring.speed;
+        const progress = (Math.sin(ring.phase) + 1) / 2;
+        const r = progress * ring.maxR * Math.min(mw, mh);
+        const alpha = (1 - progress) * 0.15;
+
+        ctx.beginPath();
+        ctx.arc(mx + ring.cx*mw, my + ring.cy*mh, r, 0, Math.PI*2);
+        ctx.strokeStyle = `rgba(0,210,255,${alpha})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+    }
+
+    // ── Dişli çark (holografik) ──
+    function drawGear(cx, cy, r, teeth, rotation) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rotation);
+      ctx.beginPath();
+      for (let i = 0; i < teeth; i++) {
+        const a1 = (i / teeth) * Math.PI * 2;
+        const a2 = ((i + 0.4) / teeth) * Math.PI * 2;
+        const a3 = ((i + 0.6) / teeth) * Math.PI * 2;
+        const a4 = ((i + 1) / teeth) * Math.PI * 2;
+        ctx.lineTo(Math.cos(a1)*r, Math.sin(a1)*r);
+        ctx.lineTo(Math.cos(a2)*(r*1.25), Math.sin(a2)*(r*1.25));
+        ctx.lineTo(Math.cos(a3)*(r*1.25), Math.sin(a3)*(r*1.25));
+        ctx.lineTo(Math.cos(a4)*r, Math.sin(a4)*r);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = 'rgba(0,210,255,0.3)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 0, r*0.4, 0, Math.PI*2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // ── Partiküller ──
+    function drawParticles() {
+      const w = W(), h = H();
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x<0||p.x>1) p.vx*=-1;
+        if (p.y<0||p.y>1) p.vy*=-1;
+        p.pulse += 0.025;
+        const alpha = 0.3 + Math.sin(p.pulse)*0.25;
+        ctx.beginPath();
+        ctx.arc(p.x*w, p.y*h, p.r, 0, Math.PI*2);
+        ctx.fillStyle = p.type==='c' ? `rgba(0,210,255,${alpha})` : `rgba(245,147,50,${alpha*0.6})`;
+        ctx.fill();
+      });
+
+      // Yakın partiküller arası ince çizgiler
+      for (let i=0; i<particles.length; i++) {
+        for (let j=i+1; j<particles.length; j++) {
+          const dx=(particles[i].x-particles[j].x)*W();
+          const dy=(particles[i].y-particles[j].y)*H();
+          const d=Math.sqrt(dx*dx+dy*dy);
+          if (d<90) {
+            ctx.beginPath();
+            ctx.strokeStyle=`rgba(0,210,255,${(1-d/90)*0.06})`;
+            ctx.lineWidth=0.4;
+            ctx.moveTo(particles[i].x*W(), particles[i].y*H());
+            ctx.lineTo(particles[j].x*W(), particles[j].y*H());
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    // ── Zemin oval sahne ──
+    function drawStage() {
+      const w = W(), h = H();
+      const ey = h * 0.80, rx = w*0.30, ry = h*0.06;
+
+      ctx.save();
+      // Dış halka
+      ctx.beginPath();
+      ctx.ellipse(w*0.5, ey, rx, ry, 0, 0, Math.PI*2);
+      const ringGrd = ctx.createRadialGradient(w*0.5, ey, 0, w*0.5, ey, rx);
+      ringGrd.addColorStop(0, 'rgba(0,180,220,0.04)');
+      ringGrd.addColorStop(0.7, 'rgba(0,180,220,0.08)');
+      ringGrd.addColorStop(1, 'rgba(0,180,220,0)');
+      ctx.fillStyle = ringGrd;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(0,200,240,0.20)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // İç halka
+      ctx.beginPath();
+      ctx.ellipse(w*0.5, ey, rx*0.55, ry*0.55, 0, 0, Math.PI*2);
+      ctx.strokeStyle = 'rgba(0,200,240,0.12)';
+      ctx.stroke();
+
+      // Kürsü
+      const px = w*0.5, py = ey - ry;
+      ctx.fillStyle = 'rgba(0,140,180,0.12)';
+      ctx.fillRect(px-18, py-h*0.10, 36, h*0.10);
+      ctx.strokeStyle = 'rgba(0,210,255,0.25)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(px-18, py-h*0.10, 36, h*0.10);
+
+      ctx.restore();
+    }
+
+    function animate() {
+      t += 0.01;
+      ctx.clearRect(0, 0, W(), H());
+
+      drawFloorGrid();
+      drawScreen();
+      drawWorldMap();
+      drawRadar();
+      drawPackets();
+
+      // Dişliler (üst orta)
+      const w = W(), h = H();
+      drawGear(w*0.52, h*0.10, 18, 8, t*0.3);
+      drawGear(w*0.57, h*0.10, 12, 6, -t*0.45);
+      drawGear(w*0.47, h*0.09, 10, 5, t*0.5);
+
+      drawStage();
+      drawParticles();
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  })();
+  </script>
+<script>
+var committeeData = {
+  hukuk: {
+    icon: '⚖️', tag: 'INTERNATIONAL LAW', title: 'Hukuk Komitesi',
+    desc: 'Uluslararası hukuk normları, insan hakları ve küresel adalet mekanizmaları üzerine derinlemesine müzakereler yürütür. Delegeler, gerçek dava örnekleri üzerinden simülasyonlar yaparak hem teorik hem de pratik becerilerini güçlendirme fırsatı bulur.',
+    konular: ['Uluslararası İnsancıl Hukuk', 'İnsan Hakları Mekanizmaları', 'Siber Hukuk & Dijital Egemenlik', 'Çevre Hukuku & İklim Davaları']
+  },
+  diplomasi: {
+    icon: '🌐', tag: 'DIPLOMACY', title: 'Diplomasi Komitesi',
+    desc: 'Küresel krizlere diplomatik çözümler arayan delegeler, müzakere ve uzlaşı becerilerini geliştirirler. Delegeler gerçek devlet temsilcisi rolünü üstlenerek küresel sorunlara çözüm üretir.',
+    konular: ['Çatışma Çözümü & Arabuluculuk', 'Enerji Diplomasisi', 'Kültürel Diplomasi', 'BM Güvenlik Konseyi Simülasyonu']
+  },
+  dijital: {
+    icon: '🤖', tag: 'AI & TECH', title: 'Dijital Zeka Komitesi',
+    desc: 'Yapay zeka, siber güvenlik ve dijital dönüşümün uluslararası politikadaki etkilerini ele alır. Delegeler yapay zekanın etik boyutlarından siber savaş senaryolarına kadar günümüzün en kritik teknoloji sorunlarını tartışır.',
+    konular: ['Yapay Zeka Etiği & Yönetişimi', 'Siber Güvenlik & Siber Savaş', 'Veri Egemenliği & Gizlilik', 'Dijital Dönüşüm Politikaları']
+  },
+  guvenlik: {
+    icon: '🛡️', tag: 'SECURITY', title: 'Güvenlik Komitesi',
+    desc: 'Bölgesel ve küresel güvenlik sorunlarına çok boyutlu stratejik yaklaşımlar geliştirir. Çatışma çözümü, barış inşası ve güvenlik politikaları bu komitenin temel gündem maddelerini oluşturur.',
+    konular: ['Bölgesel Çatışma Analizi', 'Terörle Mücadele Stratejileri', 'Nükleer Silahsızlanma', 'Barış Gücü Operasyonları']
+  },
+  ekonomi: {
+    icon: '📊', tag: 'ECONOMY', title: 'Ekonomi Komitesi',
+    desc: 'Küresel ekonomik dengesizlikler, ticaret politikaları ve sürdürülebilir kalkınma gündemleri üzerine çalışır. Delegeler uluslararası ekonomik sistemlerin işleyişini analiz ederek politika önerileri geliştirir.',
+    konular: ['Sürdürülebilir Kalkınma Hedefleri', 'Uluslararası Ticaret Politikaları', 'Kripto Para & Dijital Finans', 'Kalkınma Finansmanı']
+  },
+  cevre: {
+    icon: '🌱', tag: 'ENVIRONMENT', title: 'Çevre Komitesi',
+    desc: "İklim krizi, çevre hukuku ve uluslararası çevresel yönetişim mekanizmaları üzerine çözüm odaklı tartışmalar yürütür. Paris Anlaşması'nın uygulanmasından biyoçeşitlilik kaybına kadar tüm boyutlar incelenir.",
+    konular: ['Paris Anlaşması & İklim Taahhütleri', 'Biyoçeşitlilik & Ekosistem Koruma', 'Plastik Kirliliği & Okyanus Yönetişimi', 'İklim Adaleti & Yeşil Finansman']
+  }
+};
+
+function showCommittee(id) {
+  var d = committeeData[id];
+  document.getElementById('dIcon').textContent = d.icon;
+  document.getElementById('dTag').textContent = d.tag;
+  document.getElementById('dTitle').textContent = d.title;
+  document.getElementById('dDesc').textContent = d.desc;
+  document.getElementById('dTopics').innerHTML = d.konular.map(function(k) {
+    return '<span style="font-family:monospace;font-size:11px;letter-spacing:2px;color:#e07b20;border:1px solid rgba(224,123,32,0.4);padding:6px 14px;display:inline-block;">' + k + '</span>';
+  }).join('');
+  document.getElementById('committeeList').style.display = 'none';
+  document.getElementById('committeeDetail').style.display = 'block';
+  document.getElementById('komiteler').scrollIntoView({ behavior: 'smooth' });
+}
+
+function hideCommittee() {
+  document.getElementById('committeeDetail').style.display = 'none';
+  document.getElementById('committeeList').style.display = 'grid';
+}
+
+function showTeam() {
+  document.getElementById('teamBanner').style.display = 'none';
+  document.getElementById('teamDetail').style.display = 'block';
+  document.getElementById('ekip').scrollIntoView({ behavior: 'smooth' });
+}
+function hideTeam() {
+  document.getElementById('teamDetail').style.display = 'none';
+  document.getElementById('teamBanner').style.display = 'flex';
+}
+
+function toggleHamburger() {
+  var nav = document.getElementById('navLinks');
+  var burger = document.getElementById('hamburger');
+  nav.classList.toggle('open');
+  burger.classList.toggle('open');
+}
+
+// Menü dışına tıklayınca kapat
+document.addEventListener('click', function(e) {
+  var nav = document.getElementById('navLinks');
+  var burger = document.getElementById('hamburger');
+  var menu = document.getElementById('hakkindaMenu');
+  if (menu && !menu.contains(e.target)) {
+    menu.classList.remove('open');
+  }
+  if (nav && burger && !nav.contains(e.target) && !burger.contains(e.target)) {
+    nav.classList.remove('open');
+    burger.classList.remove('open');
+  }
+});
+
+function toggleDropdown(e) {
+  e.preventDefault();
+  var menu = document.getElementById('hakkindaMenu');
+  menu.classList.toggle('open');
+}
+
+document.addEventListener('click', function(e) {
+  var menu = document.getElementById('hakkindaMenu');
+  if (menu && !menu.contains(e.target)) {
+    menu.classList.remove('open');
+  }
+});
+</script>
+<script>
+function toggleBasvuruDropdown(e) {
+  e.preventDefault();
+  var menu = document.getElementById('basvuruMenu');
+  menu.classList.toggle('open');
+}
+document.addEventListener('click', function(e) {
+  var menu = document.getElementById('basvuruMenu');
+  if (menu && !menu.contains(e.target)) {
+    menu.classList.remove('open');
+  }
+});
+
+  // Back to top
+  var btt = document.getElementById('backToTop');
+  if (btt) {
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 400) btt.classList.add('visible');
+      else btt.classList.remove('visible');
+    });
+  }
+
+  // Reveal on scroll
+  (function() {
+    var reveals = document.querySelectorAll('.reveal');
+    function checkReveal() {
+      var wh = window.innerHeight;
+      reveals.forEach(function(el) {
+        var top = el.getBoundingClientRect().top;
+        if (top < wh - 60) el.classList.add('visible');
+      });
+    }
+    window.addEventListener('scroll', checkReveal, {passive: true});
+    checkReveal();
+  })();
+</script>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Başa dön">↑</button>
+<script defer="True" src="app.js"></script></body>
+</html>

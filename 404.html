@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html lang="tr">
+<head><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>404 — Sayfa Bulunamadı | Global Strategy Forum</title>
+<link href="favicon.png" rel="icon" type="image/png"/>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --navy: #0d1b3e;
+      --orange: #e07b20;
+      --cyan: #00d4ff;
+      --cream: #f0e6cc;
+      --cream-dim: rgba(240,230,204,0.6);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+    body {
+      background: var(--navy);
+      color: var(--cream);
+      font-family: 'Rajdhani', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+    .container { max-width: 600px; }
+    .code {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: clamp(6rem, 20vw, 10rem);
+      font-weight: 700;
+      color: var(--orange);
+      line-height: 1;
+      letter-spacing: -4px;
+    }
+    .label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 4px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin: 1rem 0;
+    }
+    h1 {
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    p {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px;
+      color: var(--cream-dim);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.875rem 2.5rem;
+      border: 1px solid var(--orange);
+      color: var(--cream);
+      text-decoration: none;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: background 0.3s, color 0.3s;
+    }
+    .btn:hover { background: var(--orange); color: var(--navy); }
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--orange), var(--cyan));
+      margin: 1.5rem auto;
+    }
+  
+  .back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 44px;
+    height: 44px;
+    background: var(--orange);
+    color: var(--navy);
+    border: none;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .back-to-top.visible { opacity: 1; visibility: visible; }
+  .back-to-top:hover { transform: translateY(-3px); }
+
+    @media (max-width: 480px) {
+      nav { padding: 0 1rem; }
+      .logo-text .main { font-size: 13px; }
+      .logo-text .sub { font-size: 9px; }
+      section { padding: 4rem 1rem; }
+      .hero-content { padding: 0 1rem; }
+      .hero-title { font-size: clamp(2rem, 12vw, 3rem); }
+      .hero-quote { font-size: 11px; padding: 0.75rem 1rem; }
+      .section-title { font-size: clamp(1.8rem, 10vw, 3rem); }
+      .stat-card { padding: 1.25rem; }
+      .stat-num { font-size: 2rem; }
+      .committee-card { padding: 1rem 1.25rem; }
+      .contact-inner { gap: 2rem; }
+      .contact-info h3 { font-size: 1.2rem; }
+      .footer-inner { gap: 1.5rem; }
+      .footer-links { grid-template-columns: 1fr; gap: 0.5rem; }
+      .footer-col { padding-bottom: 0.75rem; }
+      .footer-bottom { font-size: 10px; }
+      .back-to-top { bottom: 1rem; right: 1rem; width: 38px; height: 38px; font-size: 16px; }
+      .team-banner { padding: 1.25rem 1.5rem; }
+      .team-banner-title { font-size: 1.2rem; }
+      .btn-primary, .btn-secondary { padding: 0.75rem 1.5rem; font-size: 12px; }
+      .cta-box { padding: 2rem 1rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .category-card { min-height: unset; }
+      .step-item { gap: 1rem; }
+      .step-num { font-size: 2rem; width: 40px; }
+      .why-grid { grid-template-columns: 1fr; }
+      .category-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+<meta content="#0d1b3e" name="theme-color"/><meta content="dark" name="color-scheme"/><meta content="telephone=no" name="format-detection"/><meta content="tr_TR" property="og:locale"/><link href="style.css" rel="stylesheet"/><link href="upgrade.css" rel="stylesheet"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="Global Strategy Forum" property="og:site_name"/><meta content="@globalstrategyforum" name="twitter:site"/><meta content="GSF" name="apple-mobile-web-app-title"/></head>
+<body class="sub-page"><a class="skip-link" href="#main-content">Ana içeriğe geç</a><div aria-hidden="true" class="site-progress"><div class="site-progress__bar"></div></div>
+<div class="container" id="main-content">
+<div class="code">404</div>
+<div class="label">// hata — sayfa bulunamadı</div>
+<div class="divider"></div>
+<h1>Sayfa <span style="color:var(--orange)">Bulunamadı</span></h1>
+<p>Aradığınız sayfa taşınmış, silinmiş ya da hiç var olmamış olabilir.<br/>Ana sayfaya dönerek devam edebilirsiniz.</p>
+<a class="btn" href="index.html">← Ana Sayfaya Dön</a>
+</div>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Başa dön">↑</button>
+<script defer="True" src="app.js"></script></body>
+</html>

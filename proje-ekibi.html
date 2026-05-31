@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+
+<html lang="tr">
+<head><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Proje Ekibi — Global Strategy Forum</title>
+<meta content="Proje Ekibi — GSF" property="og:title"/>
+<meta content="GSF proje ekibi ve departmanları hakkında bilgi edinin." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="logo.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Proje Ekibi — GSF" name="twitter:title"/>
+<meta content="GSF proje ekibi ve departmanları hakkında bilgi edinin." name="twitter:description"/>
+<meta content="Global Strategy Forum proje ekibi ve departmanları hakkında bilgi edinin." name="description"/>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&amp;family=Exo+2:wght@300;400;600;700;800&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root{--navy:#0d1b3e;--navy-mid:#162347;--navy-light:#1e2f5c;--orange:#e07b20;--orange-bright:#f59332;--cream:#f0e6cc;--cream-dim:#c8b98a;--cyan:#00d4ff;--glass:rgba(255,255,255,0.04);--glass-border:rgba(255,255,255,0.08);}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--navy);color:var(--cream);font-family:'Exo 2',sans-serif;min-height:100vh;}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 4rem;height:70px;background:rgba(13,27,62,0.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--glass-border);}
+    .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+    .nav-logo-text{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;color:var(--cream);letter-spacing:2px;text-transform:uppercase;line-height:1.2;}
+    .nav-logo-text span{display:block;font-size:10px;color:var(--cyan);letter-spacing:3px;}
+    .back-btn{display:flex;align-items:center;gap:8px;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--cream-dim);text-decoration:none;transition:color 0.3s;}
+    .back-btn:hover{color:var(--orange);}
+    
+    .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:60px 60px;animation:gridPan 20s linear infinite;}
+    @keyframes gridPan{0%{background-position:0 0}100%{background-position:60px 60px}}
+    .hero-glow{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(224,123,32,0.08) 0%,transparent 70%);pointer-events:none;}
+    .hero-content{position:relative;z-index:1;max-width:1200px;width:100%;margin:0 auto;}
+    .hero-tag{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:4px;color:var(--cyan);border:1px solid rgba(0,212,255,0.3);padding:6px 16px;margin-bottom:1.5rem;}
+    .hero-title{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(3rem,7vw,6rem);line-height:0.95;letter-spacing:2px;text-transform:uppercase;color:var(--cream);}
+    .hero-title span{color:var(--orange);}
+    .content{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:5rem 4rem;}
+    .divider{width:60px;height:2px;background:var(--orange);margin:2rem 0 3rem;}
+
+    .dept-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem;}
+
+    .dept-card{
+      display:flex;align-items:flex-end;
+      aspect-ratio:4/3;
+      padding:1.75rem 2rem;
+      text-decoration:none;
+      position:relative;overflow:hidden;
+      cursor:pointer;
+      transition:transform 0.35s;
+      border:1px solid var(--glass-border);
+    }
+    /* Arka plan fotoğrafı */
+    .dept-card .bg{
+      position:absolute;inset:0;
+      background-size:cover;background-position:center;
+      transition:transform 0.5s ease;
+      z-index:0;
+    }
+    .dept-card:hover .bg{transform:scale(1.07);}
+
+    /* Karartma katmanı */
+    .dept-card .overlay{
+      position:absolute;inset:0;z-index:1;
+      background:linear-gradient(to top, rgba(13,27,62,0.92) 0%, rgba(13,27,62,0.55) 60%, rgba(13,27,62,0.25) 100%);
+      transition:background 0.3s;
+    }
+    .dept-card:hover .overlay{
+      background:linear-gradient(to top, rgba(13,27,62,0.85) 0%, rgba(13,27,62,0.45) 60%, rgba(13,27,62,0.15) 100%);
+    }
+
+    /* Alt çizgi animasyonu */
+    .dept-card::after{
+      content:'';position:absolute;
+      bottom:0;left:0;right:0;height:2px;z-index:3;
+      background:linear-gradient(90deg,var(--orange),var(--cyan));
+      transform:scaleX(0);transform-origin:left;
+      transition:transform 0.4s ease;
+    }
+    .dept-card:hover{transform:translateY(-4px);border-color:rgba(224,123,32,0.4);}
+    .dept-card:hover::after{transform:scaleX(1);}
+
+    .dept-body{position:relative;z-index:2;display:flex;align-items:center;gap:1rem;width:100%;}
+    .dept-icon{font-size:2rem;flex-shrink:0;filter:drop-shadow(0 0 8px rgba(0,212,255,0.4));}
+    .dept-info{flex:1;}
+    .dept-name{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:1px;text-transform:uppercase;color:var(--cream);margin-bottom:0.25rem;}
+    .dept-tag{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--cyan);}
+    .dept-arrow{font-size:1.2rem;color:var(--orange);opacity:0.5;transition:transform 0.3s,opacity 0.3s;flex-shrink:0;}
+    .dept-card:hover .dept-arrow{opacity:1;transform:translateX(5px);}
+
+    .bottom-back{display:inline-flex;align-items:center;gap:10px;margin-top:4rem;padding:12px 32px;border:1px solid rgba(240,230,204,0.3);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--cream);text-decoration:none;transition:border-color 0.3s,color 0.3s,transform 0.2s;}
+    .bottom-back:hover{border-color:var(--orange);color:var(--orange);transform:translateX(-4px);}
+    @media(max-width:900px){nav{padding:0 1.5rem;}.content{padding:3rem 1.5rem;}.dept-grid{grid-template-columns:1fr;}}
+  
+    /* ─── NAV LINKS ─── */
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-family: 'Rajdhani', sans-serif;
+      font-weight: 600; font-size: 13px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--cream-dim);
+      transition: color 0.3s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: var(--orange); transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--cream); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-item { position: relative; list-style: none; }
+    .nav-item .dropdown {
+      display: none; position: absolute; top: calc(100% + 16px); left: 0;
+      background: rgba(13,27,62,0.97); backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border); border-top: 2px solid var(--orange);
+      min-width: 200px; z-index: 999;
+    }
+    .nav-item.open .dropdown { display: block; }
+    .dropdown a {
+      display: block; padding: 12px 20px; font-family: 'Rajdhani', sans-serif;
+      font-weight: 600; font-size: 12px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--cream-dim); text-decoration: none;
+      border-bottom: 1px solid var(--glass-border); transition: color 0.2s, background 0.2s;
+    }
+    .dropdown a:last-child { border-bottom: none; }
+    .dropdown a:hover { color: var(--orange); background: rgba(224,123,32,0.06); }
+    .nav-arrow { font-size: 9px; margin-left: 5px; transition: transform 0.3s; display: inline-block; }
+    .nav-item.open .nav-arrow { transform: rotate(180deg); }
+    /* ─── HAMBURGER ─── */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; z-index: 1001; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--cream); transition: all 0.3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    @media only screen and (max-width: 900px) {
+      nav { padding: 0 1.5rem; }
+      .hamburger { display: flex; }
+      .nav-links {
+        display: none; position: fixed; top: 70px; left: 0; right: 0;
+        background: rgba(13,27,62,0.98); backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--glass-border);
+        flex-direction: column; gap: 0; padding: 1rem 0; z-index: 999;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; }
+      .nav-links a { display: block; padding: 1rem 2rem; border-bottom: 1px solid var(--glass-border); font-size: 14px; }
+      .nav-item .dropdown { position: static; border: none; border-top: none; background: rgba(0,0,0,0.2); backdrop-filter: none; }
+      .dropdown a { padding: 0.75rem 3rem; }
+    }
+      .hero {
+      background-image: url('img-proje-ekibi.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-attachment: scroll;
+    }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid var(--glass-border);
+    padding: 4rem 0 2rem;
+  }
+  .footer-inner, .footer-bottom {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .footer-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+  .footer-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--cream);
+  }
+  .footer-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--cream-dim);
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .footer-col-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+  .footer-col a {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--cream-dim);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--cyan); }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 2rem auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: flex-start;
+    align-items: center;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--cream-dim);
+    opacity: 0.6;
+  }
+  @media (max-width: 900px) {
+    footer { padding: 3rem 0 2rem; }
+    .footer-inner, .footer-bottom { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-links { grid-template-columns: 1fr; gap: 1.5rem; }
+    .footer-bottom { flex-direction: column; gap: 0.25rem; text-align: left; }
+  }
+  @media (max-width: 600px) {
+    .footer-links { grid-template-columns: 1fr; gap: 1.5rem; }
+    .footer-col-title { margin-top: 0.5rem; }
+  }
+
+  /* ─── BACK TO TOP ─── */
+  .back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 44px;
+    height: 44px;
+    background: var(--orange);
+    color: var(--navy);
+    border: none;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+  }
+  .back-to-top:hover { transform: translateY(-3px); }
+  </style>
+<link href="style.css" rel="stylesheet"/>
+<link href="favicon.png" rel="icon" type="image/png"/>
+<meta content="#0d1b3e" name="theme-color"/><meta content="dark" name="color-scheme"/><meta content="telephone=no" name="format-detection"/><meta content="tr_TR" property="og:locale"/><link href="upgrade.css" rel="stylesheet"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="Global Strategy Forum" property="og:site_name"/><meta content="@globalstrategyforum" name="twitter:site"/><meta content="GSF" name="apple-mobile-web-app-title"/></head>
+<body class="sub-page"><a class="skip-link" href="#main-content">Ana içeriğe geç</a><div aria-hidden="true" class="site-progress"><div class="site-progress__bar"></div></div>
+<nav>
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--orange);" alt="GSF Logo"/>
+      <div class="nav-logo-text">
+        Global Strategy
+        <span>Forum</span>
+      </div>
+    </a>
+    <div class="hamburger" id="hamburger" onclick="toggleHamburger()">
+      <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li class="nav-item" id="hakkindaMenu">
+        <a href="index.html#hakkimizda" onclick="toggleDropdown(event)">Hakkımızda <span class="nav-arrow">▼</span></a>
+        <div class="dropdown">
+          <a href="gsf-nedir.html">GSF Nedir?</a>
+          <a href="divan-kurulu.html">Divan Kurulu</a>
+          <a href="ictuzuk.html">İçtüzük</a>
+          <a href="sponsorlar.html">Sponsorlar</a>
+        </div>
+      </li>
+      <li><a href="komite-listesi.html">Komisyonlar</a></li>
+      <li class="nav-item" id="basvuruMenu">
+        <a href="#" onclick="toggleBasvuruDropdown(event)">Başvuru & İletişim <span class="nav-arrow">▼</span></a>
+        <div class="dropdown">
+          <a href="index.html#iletisim">İletişim</a>
+          <a href="basvuru.html">Başvuru Merkezi</a>
+          <a href="katilimci-rehberi.html">Katılımcı Rehberi</a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+<section class="hero" id="main-content">
+<div class="hero-grid"></div>
+<div class="hero-glow"></div>
+<div class="hero-content">
+<h1 class="hero-title">Proje<br/><span>Ekibi</span></h1>
+</div>
+</section>
+<div class="content">
+<div class="divider"></div>
+<div class="dept-grid">
+<!-- Yönetim Kadrosu -->
+<a class="dept-card" href="dept-yonetim.html">
+<div class="bg" style="background-image:url('img-ekip.jpg');"></div>
+<div class="overlay"></div>
+<div class="dept-body">
+<div class="dept-info">
+<div class="dept-name">Yönetim Kadrosu</div>
+<div class="dept-tag">// MANAGEMENT</div>
+</div>
+<div class="dept-arrow">→</div>
+</div>
+</a>
+<!-- Hukuk Departmanı -->
+<a class="dept-card" href="dept-hukuk.html">
+<div class="bg" style="background-image:url('img-adalet.jpg');"></div>
+<div class="overlay"></div>
+<div class="dept-body">
+<div class="dept-info">
+<div class="dept-name">Hukuk Departmanı</div>
+<div class="dept-tag">// LEGAL</div>
+</div>
+<div class="dept-arrow">→</div>
+</div>
+</a>
+<!-- Dış İşleri -->
+<a class="dept-card" href="dept-disisleri.html">
+<div class="bg" style="background-image:url('img-dept-disisleri.jpg');"></div>
+<div class="overlay"></div>
+<div class="dept-body">
+<div class="dept-info">
+<div class="dept-name">Dış İşleri Departmanı</div>
+<div class="dept-tag">// FOREIGN AFFAIRS</div>
+</div>
+<div class="dept-arrow">→</div>
+</div>
+</a>
+<!-- Yazılım Ekibi -->
+<a class="dept-card" href="dept-yazilim.html">
+<div class="bg" style="background-image:url('img-dept-yazilim.jpg');"></div>
+<div class="overlay"></div>
+<div class="dept-body">
+<div class="dept-info">
+<div class="dept-name">Yazılım Ekibi</div>
+<div class="dept-tag">// SOFTWARE TEAM</div>
+</div>
+<div class="dept-arrow">→</div>
+</div>
+</a>
+<!-- Ekonomi Departmanı -->
+<a class="dept-card" href="dept-ekonomi.html">
+<div class="bg" style="background-image:url('img-ekonomi.jpg');"></div>
+<div class="overlay"></div>
+<div class="dept-body">
+<div class="dept-info">
+<div class="dept-name">Ekonomi Departmanı</div>
+<div class="dept-tag">// ECONOMICS</div>
+</div>
+<div class="dept-arrow">→</div>
+</div>
+</a>
+<!-- Web Tasarımı -->
+<a class="dept-card" href="dept-webtasarim.html">
+<div class="bg" style="background-image:url('img-dept-webtasarim.jpg');"></div>
+<div class="overlay"></div>
+<div class="dept-body">
+<div class="dept-info">
+<div class="dept-name">Web Tasarımı</div>
+<div class="dept-tag">// WEB DESIGN</div>
+</div>
+<div class="dept-arrow">→</div>
+</div>
+</a>
+<!-- Sosyal Medya -->
+<a class="dept-card" href="dept-sosyalmedya.html">
+<div class="bg" style="background-image:url('img-dept-sosyalmedya.jpg');"></div>
+<div class="overlay"></div>
+<div class="dept-body">
+<div class="dept-info">
+<div class="dept-name">Sosyal Medya</div>
+<div class="dept-tag">// SOCIAL MEDIA</div>
+</div>
+<div class="dept-arrow">→</div>
+</div>
+</a>
+<!-- Finans ve Ekosistem -->
+<a class="dept-card" href="dept-finans.html">
+<div class="bg" style="background-image:url('img-hero-bg2.jpg');"></div>
+<div class="overlay"></div>
+<div class="dept-body">
+<div class="dept-info">
+<div class="dept-name">Finans ve Ekosistem</div>
+<div class="dept-tag">// FINANCE &amp; ECOSYSTEM</div>
+</div>
+<div class="dept-arrow">→</div>
+</div>
+</a>
+<!-- Savunma -->
+<a class="dept-card" href="dept-savunma.html">
+<div class="bg" style="background-image:url('img-savunma.jpg');"></div>
+<div class="overlay"></div>
+<div class="dept-body">
+<div class="dept-info">
+<div class="dept-name">Savunma Departmanı</div>
+<div class="dept-tag">// DEFENSE</div>
+</div>
+<div class="dept-arrow">→</div>
+</div>
+</a>
+<!-- Organizasyon -->
+<a class="dept-card" href="dept-organizasyon.html">
+<div class="bg" style="background-image:url('img-proje-ekibi.jpg');"></div>
+<div class="overlay"></div>
+<div class="dept-body">
+<div class="dept-info">
+<div class="dept-name">Organizasyon Departmanı</div>
+<div class="dept-tag">// ORGANIZATION</div>
+</div>
+<div class="dept-arrow">→</div>
+</div>
+</a>
+</div>
+<a class="bottom-back" href="index.html">← Ana Sayfaya Dön</a>
+</div>
+<script>
+  // Hamburger menü
+  function toggleHamburger() {
+    var nav = document.getElementById('navLinks');
+    var burger = document.getElementById('hamburger');
+    nav.classList.toggle('open');
+    burger.classList.toggle('open');
+  }
+  // Hakkımızda dropdown
+  function toggleDropdown(e) {
+    e.preventDefault();
+    var menu = document.getElementById('hakkindaMenu');
+    menu.classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    var menu = document.getElementById('hakkindaMenu');
+    var nav = document.getElementById('navLinks');
+    var burger = document.getElementById('hamburger');
+    if (menu && !menu.contains(e.target)) {
+      menu.classList.remove('open');
+    }
+    if (nav && burger && !nav.contains(e.target) && !burger.contains(e.target)) {
+      nav.classList.remove('open');
+      burger.classList.remove('open');
+    }
+  });
+  </script>
+<script>
+function toggleBasvuruDropdown(e) {
+  e.preventDefault();
+  var menu = document.getElementById('basvuruMenu');
+  menu.classList.toggle('open');
+}
+document.addEventListener('click', function(e) {
+  var menu = document.getElementById('basvuruMenu');
+  if (menu && !menu.contains(e.target)) {
+    menu.classList.remove('open');
+  }
+});
+</script>
+<footer>
+<div class="footer-inner">
+<div class="footer-brand">
+<img alt="GSF Logo" class="footer-logo" decoding="async" loading="lazy" src="logo.png"/>
+<div>
+<div class="footer-title">GLOBAL STRATEGY FORUM</div>
+<div class="footer-sub">Diplomatik Simülasyon &amp; Strateji</div>
+</div>
+</div>
+<div class="footer-links">
+<div class="footer-col">
+<div class="footer-col-title">Hakkımızda</div>
+<a href="gsf-nedir.html">GSF Nedir?</a>
+<a href="divan-kurulu.html">Divan Kurulu</a>
+<a href="ictuzuk.html">İçtüzük</a>
+<a href="sponsorlar.html">Sponsorlar</a>
+</div>
+<div class="footer-col">
+<div class="footer-col-title">Komisyonlar</div>
+<a href="komite-listesi.html">Tüm Komisyonlar</a>
+<a href="proje-ekibi.html">Proje Ekibi</a>
+</div>
+<div class="footer-col">
+<div class="footer-col-title">İletişim</div>
+<a href="mailto:gsfiletisim@gmail.com">gsfiletisim@gmail.com</a>
+<a href="https://www.instagram.com/gsfturkiye/" target="_blank">@gsfturkiye</a>
+<a href="basvuru.html">Başvuru Merkezi</a>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 Global Strategy Forum. Tüm hakları saklıdır.</span>
+<span style="opacity:0.4;">—</span>
+</div>
+</footer>
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Başa dön">↑</button>
+<script defer="True" src="app.js"></script></body>
+</html>
